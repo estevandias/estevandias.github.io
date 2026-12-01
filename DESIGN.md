@@ -22,8 +22,9 @@ O CSS define cores por função no início do arquivo. Os tamanhos seguem a esca
 
 | Seção | Estrutura | Motivo |
 |---|---|---|
-| Abertura | Frase em 8 colunas, áreas de atuação em um painel de 4 e indicadores de trajetória na base | O painel agrupa as quatro áreas. Em telas estreitas, cada descrição ocupa uma linha de leitura de largura inteira. A faixa inferior mantém os dois tempos de experiência lado a lado e dá uma linha própria à formação no celular. |
-| Sobre mim | Título lateral em 4 colunas e dois parágrafos em 8 | A leitura acompanha a ida da hotelaria à Governança de TI. |
+| Abertura | Frase principal e apresentação breve | Dá o tema do portfólio. |
+| Sobre mim | Título lateral em 4 colunas e dois parágrafos em 8 | Logo após a abertura, a leitura acompanha a ida da hotelaria à Governança de TI. |
+| Áreas de atuação | Painel com quatro áreas e faixa de trajetória | O painel vem depois de Sobre mim. Em telas estreitas, cada área ocupa a largura inteira e a formação fica numa linha própria abaixo dos tempos de experiência. |
 | Projetos | Dois estudos com expansões independentes e uma lista de trabalhos | O visitante pode ler os exemplos sem abrir os detalhes da execução. |
 | Experiência | Datas em 3 colunas, funções e descrições em 9 | As datas mostram a sequência dos cargos de imediato. |
 | Formação | Um registro acadêmico | Há uma graduação para consultar. |
