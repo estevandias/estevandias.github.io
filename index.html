@@ -140,19 +140,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .about-copy h2 { grid-column: span 4; grid-row: span 2; }
 .about-copy p { grid-column: 5 / -1; }
 .section-top { margin-bottom: var(--heading-space); }
-.project-filters { display: flex; flex-wrap: wrap; gap: var(--s8); margin-bottom: var(--s16); }
-.project-filters button {
-  min-height: var(--touch);
-  padding-inline: var(--s16);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text);
-  background: var(--bg);
-  font: inherit;
-  cursor: pointer;
-}
-.project-filters [aria-pressed="true"] { color: var(--accent); background: var(--selected); border-color: var(--accent); }
-.case-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: var(--panel-space); }
+.case-pair { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--panel-space); }
 .study { padding: var(--panel-space); background: var(--surface); border: 1px solid var(--border); }
 .result-context,.feature-status,.result-label { display: block; font-size: var(--label); color: var(--muted); }
 .study h3, .result-feature h3 { margin-block: var(--s8) var(--s16); font-size: clamp(var(--t2),2.5vw,var(--t3)); }
@@ -266,7 +254,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
   #sobre .about-copy { grid-template-columns: minmax(0,1fr); }
   .about-copy > * { grid-column: 1; grid-row: auto; }
   .strip { padding-top: 0; border-top: 0; }
-  .case-pair, .result-feature, .skills { grid-template-columns: minmax(0,1fr); }
+  .result-feature, .skills { grid-template-columns: minmax(0,1fr); }
   .result-feature { gap: var(--s16); }
   .job { display: block; }
   .job h3 { margin-top: var(--s8); }
@@ -280,7 +268,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 <div class="wrap career-summary"><div class="strip"><div class="stat stat-degree"><span>Formação superior em tecnologia</span><b>Análise e Desenvolvimento de Sistemas</b></div><div class="stat"><b>10 anos</b><span>Experiência em operações, com atuação em auditoria e controles internos.</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div></div></div>
 <section class="wrap practice" aria-labelledby="areas-title"><div class="areas-panel"><div class="areas-heading"><h2 id="areas-title">Áreas de atuação</h2></div><div class="areas-grid"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div></div></div></section>
 <section class="wrap" id="projetos"><div class="section-top"><div><h2>Projetos e estudos de caso</h2></div></div>
-<div class="project-filters" role="group" aria-label="Filtrar projetos" hidden><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="governanca" aria-pressed="false">Governança de TI</button><button type="button" data-filter="operacoes" aria-pressed="false">Operações</button></div>
+
 <div class="case-pair">
 <article class="study" data-category="operacoes"><span class="result-context">Hotelaria · Conciliação de caixa</span>
 <h3>O saldo confere. E a forma de pagamento?</h3>
@@ -340,18 +328,4 @@ addEventListener('scroll', scheduleNavigation, { passive: true });
 addEventListener('resize', scheduleNavigation);
 addEventListener('pageshow', scheduleNavigation);
 
-const filters = document.querySelector('.project-filters');
-const projects = document.querySelectorAll('#projetos article[data-category]');
-for (const button of filters.querySelectorAll('button')) {
-  button.addEventListener('click', () => {
-    for (const option of filters.querySelectorAll('button')) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-    for (const project of projects) {
-      project.hidden = button.dataset.filter !== 'todos' && project.dataset.category !== button.dataset.filter;
-    }
-    scheduleNavigation();
-  });
-}
-filters.hidden = false;
 </script></div></body></html>
