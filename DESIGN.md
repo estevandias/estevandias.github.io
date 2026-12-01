@@ -14,7 +14,7 @@ Portfólio profissional de Governança de TI. O público é formado por recrutad
 
 ## Aparência
 
-O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. A ação principal preenchida fica no contato. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
+O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. Os links de e-mail e WhatsApp usam o mesmo tratamento visual, com ícones do mesmo tamanho. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
 
 O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento parte de 8 px e a grade do conteúdo usa 12 colunas no desktop.
 
@@ -28,7 +28,7 @@ O CSS define cores por função no início do arquivo. Os tamanhos seguem a esca
 | Experiência | Datas em 3 colunas, funções e descrições em 9 | As datas mostram a sequência dos cargos de imediato. |
 | Formação | Um registro acadêmico | Há uma graduação para consultar. |
 | Competências | Índice por assunto, com ferramentas e um exemplo de IA | Os nomes das ferramentas ficam perto de suas aplicações. |
-| Contato | Faixa de encerramento com dois canais | O e-mail fica em evidência e o WhatsApp aparece como segunda via. |
+| Contato | Faixa de encerramento com dois canais | O visitante escolhe entre e-mail e WhatsApp, com o mesmo destaque para os dois canais. |
 
 Use títulos diretos e espaço de leitura variável para marcar mudanças de assunto. No celular, mantenha a ordem de leitura e o menu sempre acessível. Preserve a frase da abertura, os vínculos profissionais, o nome do curso e os exemplos aprovados ao editar o restante. Mantenha os estudos como exemplos, sem atribuir métricas ou resultados a uma empresa.
 
