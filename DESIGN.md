@@ -29,7 +29,7 @@ O CSS define cores por função no início do arquivo. Os tamanhos seguem a esca
 | Projetos | Dois estudos com expansões independentes e uma lista de trabalhos | O visitante pode ler os exemplos sem abrir os detalhes da execução. |
 | Experiência | Datas em 3 colunas, funções e descrições em 9 | As datas mostram a sequência dos cargos de imediato. |
 | Formação | Um registro acadêmico | Há uma graduação para consultar. |
-| Competências | Índice por assunto, com ferramentas e um exemplo de IA | Os nomes das ferramentas ficam perto de suas aplicações. |
+| Competências | Índice por assunto, com ferramentas e um exemplo de IA | As ferramentas aparecem como etiquetas retangulares, agrupadas por aplicação. Divisórias marcam a passagem de um grupo para outro. |
 | Contato | Faixa de encerramento com dois canais | O visitante escolhe entre e-mail e WhatsApp, com o mesmo destaque para os dois canais. |
 
 Use títulos diretos e espaço de leitura variável para marcar mudanças de assunto. No celular, mantenha a ordem de leitura e o menu sempre acessível. Preserve a frase da abertura, os vínculos profissionais, o nome do curso e os exemplos aprovados ao editar o restante. Mantenha os estudos como exemplos, sem atribuir métricas ou resultados a uma empresa.
