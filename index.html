@@ -110,20 +110,24 @@ p { max-width: 68ch; color: var(--muted); }
 .hero-grid, #sobre, .job, .skills { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--s24); }
 .hero-grid { align-items: center; }
 .hero-grid > :first-child { grid-column: span 8; }
-.areas-panel { grid-column: span 4; padding: var(--s16); background: var(--surface); border: 1px solid var(--border); border-radius: var(--s8); }
+.areas-panel { grid-column: span 4; background: var(--surface); border: 1px solid var(--border); border-radius: var(--s8); }
+.areas-heading { padding: var(--s16); background: var(--selected); border-radius: calc(var(--s8) - 1px) calc(var(--s8) - 1px) 0 0; border-bottom: 1px solid var(--border); }
+.areas-grid { padding-inline: var(--s16); }
 .eyebrow { font-size: var(--label); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
 .hero h1 { margin-block: var(--s16) var(--s24); font-size: clamp(var(--t4),6.1vw,var(--t7)); }
 .hero h1 > span:last-child { display: block; color: var(--accent); }
 .lead { font-size: var(--t1); max-width: 46ch; }
-.areas-heading h2 { font-size: var(--t2); margin-bottom: var(--s16); }
-.area-card { padding-block: var(--s8); border-top: 1px solid var(--border); }
-.area-card:last-child { padding-bottom: 0; }
+.areas-heading h2 { font-size: var(--t2); color: var(--accent); }
+.area-card { padding-block: var(--s16); }
+.area-card + .area-card { border-top: 1px solid var(--border); }
 .area-card h3 { font: 700 var(--body)/1.4 var(--font-body); }
 .area-card p { margin-top: .25rem; font-size: .9375rem; line-height: 1.45; }
-.strip { display: grid; grid-template-columns: 3fr 3fr 6fr; gap: var(--s24); padding-top: var(--s24); margin-top: var(--s48); border-top: 1px solid var(--border); }
+.strip { display: grid; grid-template-columns: 3fr 3fr 6fr; gap: var(--s16); padding-top: var(--s24); margin-top: var(--s40); border-top: 1px solid var(--border); }
+.stat + .stat { padding-inline-start: var(--s16); border-inline-start: 1px solid var(--border); }
 .stat b { display: block; font: var(--t3)/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
 .stat span { display: block; font-size: var(--label); color: var(--muted); }
 .stat-degree b { font-size: var(--t1); }
+.stat-degree span { color: var(--accent); margin-bottom: .25rem; }
 
 /* Sobre e estudos de caso */
 main > section { padding-block: var(--s64); }
@@ -235,24 +239,25 @@ main > section { padding-block: var(--s64); }
   }
   .mobile-links a { padding-inline: var(--s8); font-size: var(--body); }
 }
-@media (min-width: 761px) {
-  .areas-panel { padding: clamp(var(--s16),2vw,var(--s24)); }
+@media (min-width: 861px) {
+  .areas-heading, .areas-grid { padding-inline: clamp(var(--s16),2vw,var(--s24)); }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .hero-grid { display: block; }
   .areas-panel { margin-top: var(--s32); }
 }
-@media (min-width: 481px) and (max-width: 760px) {
+@media (min-width: 641px) and (max-width: 860px) {
   .areas-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--s16); }
+  .area-card:nth-child(2) { border-top: 0; }
 }
 @media (max-width: 660px) {
-  .nav-inner, .strip { gap: var(--s8); }
+  .nav-inner { gap: var(--s8); }
   .mobile-links { inset-inline-end: calc(-1 * (var(--touch) + var(--s8))); }
   .hero { padding-block: var(--s40) var(--s16); }
   #sobre .about-copy, .case-pair, .result-feature, .job, .skills { display: block; }
   .hero .lead { font-size: var(--body); }
-  .strip { grid-template-columns: 1fr 1fr; margin-top: var(--s24); }
-  .stat-degree { grid-column: 1 / -1; margin-top: var(--s8); }
+  .strip { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 0; margin-top: var(--s24); border-top: 0; }
+  .stat + .stat-degree { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid var(--border); padding: var(--s16) 0 0; }
   .section-top { margin-bottom: var(--s24); }
   #sobre { padding-block: var(--s32); }
   .about-copy p { margin-top: var(--s16); }
@@ -268,7 +273,7 @@ main > section { padding-block: var(--s64); }
   .contact { padding: var(--s24) var(--s16); }
   .contact-actions a { padding-inline: var(--s8); }
 }
-</style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><main id="inicio"><div class="hero"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos de trabalho e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div><div aria-labelledby="areas-title" class="preview areas-panel"><div class="areas-heading"><h2 id="areas-title">Áreas de atuação</h2></div><div class="areas-grid"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div></div></div></div><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações e qualidade</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div><div class="stat stat-degree"><b>Análise e Desenvolvimento de Sistemas</b><span>Formação superior em tecnologia</span></div></div></div></div>
+</style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><main id="inicio"><div class="hero"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos de trabalho e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div><div aria-labelledby="areas-title" class="preview areas-panel"><div class="areas-heading"><h2 id="areas-title">Áreas de atuação</h2></div><div class="areas-grid"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div></div></div></div><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações e qualidade</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div><div class="stat stat-degree"><span>Formação superior em tecnologia</span><b>Análise e Desenvolvimento de Sistemas</b></div></div></div></div>
 <section class="wrap" id="sobre"><div class="about-copy"><h2>Sobre mim</h2><p class="muted">Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p class="muted">Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p></div></section><section class="wrap" id="projetos"><div class="section-top"><div><h2>Projetos e estudos de caso</h2></div></div>
 <div class="project-filters" role="group" aria-label="Filtrar projetos" hidden><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="governanca" aria-pressed="false">Governança de TI</button><button type="button" data-filter="operacoes" aria-pressed="false">Operações</button></div>
 <div class="case-pair">
