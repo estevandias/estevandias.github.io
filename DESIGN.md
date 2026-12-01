@@ -1,7 +1,7 @@
 ---
-material: papel marfim e grafite com fundo ameixa
+material: papel cinza-claro e grafite azulado
 profundidade: bordas finas
-cor_de_acao: vinho
+cor_de_acao: azul cobalto
 tipografia: Georgia para títulos, Arial para leitura
 corpo_px: 16
 espacamento_base_px: 8
@@ -14,7 +14,7 @@ Portfólio profissional de Governança de TI. O público é formado por recrutad
 
 ## Aparência
 
-O fundo claro lembra papel marfim. No escuro, as superfícies são de grafite com fundo ameixa. Bordas finas separam as superfícies. O vinho marca links, foco e botões no tema claro. No escuro, a cor de ação passa a rosa queimado para manter a leitura. A ação principal preenchida fica no contato. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
+O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. A ação principal preenchida fica no contato. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
 
 O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento parte de 8 px e a grade do conteúdo usa 12 colunas no desktop.
 
