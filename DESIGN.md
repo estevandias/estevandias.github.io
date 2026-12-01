@@ -16,7 +16,7 @@ Portfólio profissional de Governança de TI. O público é formado por recrutad
 
 O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. Os links de e-mail e WhatsApp usam o mesmo tratamento visual, com ícones do mesmo tamanho. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
 
-O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento parte de 8 px e a grade do conteúdo usa 12 colunas no desktop.
+O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento parte de 8 px e a grade do conteúdo usa 12 colunas no desktop. A página aplica o espaço entre seções uma única vez. Ele varia de 40 px no celular a 64 px no desktop. Formação, números e Áreas de atuação ficam mais próximos por fazerem parte da apresentação do perfil. Títulos e bordas internas mantêm espaços menores, e os controles preservam sua área de toque.
 
 ## Composição por seção
 
