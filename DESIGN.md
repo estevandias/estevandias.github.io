@@ -22,7 +22,7 @@ O CSS define cores por função no início do arquivo. Os tamanhos seguem a esca
 
 | Seção | Estrutura | Motivo |
 |---|---|---|
-| Abertura | Frase em 8 colunas, áreas de atuação em 4 e indicadores de trajetória na base | A frase dá o tema e as áreas ajudam a situar o perfil rapidamente. |
+| Abertura | Frase em 8 colunas, áreas de atuação em um painel de 4 e indicadores de trajetória na base | O painel agrupa as quatro áreas em uma única caixa. No celular, vem abaixo da frase de abertura. |
 | Sobre mim | Título lateral em 4 colunas e dois parágrafos em 8 | A leitura acompanha a ida da hotelaria à Governança de TI. |
 | Projetos | Dois estudos com expansões independentes e uma lista de trabalhos | O visitante pode ler os exemplos sem abrir os detalhes da execução. |
 | Experiência | Datas em 3 colunas, funções e descrições em 9 | As datas mostram a sequência dos cargos de imediato. |
