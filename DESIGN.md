@@ -16,7 +16,7 @@ Portfólio profissional de Governança de TI. O público é formado por recrutad
 
 O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. Os links de e-mail e WhatsApp usam o mesmo tratamento visual, com ícones do mesmo tamanho. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
 
-O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento segue uma base de 8 px e a grade usa 12 colunas no desktop. A referência de ritmo é o portfólio de [Gabriel Greco](https://gabrielgreco.com/pt). O conteúdo tem até 980 px de largura. As margens laterais variam de 16 a 40 px, e a distância entre seções vai de 48 a 88 px. Formação, números e Áreas de atuação ficam próximos porque fazem parte da apresentação do perfil. Títulos e divisórias internas usam espaços menores, e os controles preservam as áreas de toque.
+O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento segue uma base de 8 px e a grade usa 12 colunas no desktop. A referência de ritmo é o portfólio de [Gabriel Greco](https://gabrielgreco.com/pt). O conteúdo tem até 980 px de largura. As margens laterais variam de 16 a 40 px, e a distância entre seções vai de 48 a 88 px. Os números e as Áreas de atuação ficam próximos porque fazem parte da apresentação do perfil. Títulos e divisórias internas usam espaços menores, e os controles preservam as áreas de toque.
 
 ## Composição por seção
 
@@ -24,7 +24,7 @@ O CSS define cores por função no início do arquivo. Os tamanhos seguem a esca
 |---|---|---|
 | Abertura | Frase principal e apresentação breve | Dá o tema do portfólio. |
 | Sobre mim | Título lateral em 4 colunas e dois parágrafos em 8 | Logo após a abertura, a leitura acompanha a ida da hotelaria à Governança de TI. |
-| Experiência e formação | Faixa de trajetória entre Sobre mim e Áreas de atuação | A formação ocupa a primeira linha. Os dois tempos de experiência ficam lado a lado logo abaixo, no celular e no desktop. |
+| Destaques de experiência | Faixa entre Sobre mim e Áreas de atuação | Os dois tempos de experiência ficam lado a lado no celular e no desktop. |
 | Áreas de atuação | Painel com quatro áreas | Em telas estreitas, cada área ocupa a largura inteira. |
 | Projetos | Dois estudos com expansões independentes e uma lista de trabalhos | O visitante pode ler os exemplos sem abrir os detalhes da execução. |
 | Experiência | Datas em 3 colunas, funções e descrições em 9 | As datas mostram a sequência dos cargos de imediato. |
