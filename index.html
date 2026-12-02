@@ -156,14 +156,13 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .study summary::-webkit-details-marker, .mobile-navigation summary::-webkit-details-marker { display: none; }
 .study summary::after {
   content: "";
-  width: var(--s8);
-  height: var(--s8);
-  border: solid currentColor;
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
+  width: .875rem;
+  height: .875rem;
   flex: none;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
 }
-.study details[open] > summary::after { transform: rotate(225deg); }
+.study details[open] > summary::after { background-size: 100% 2px, 2px 0; }
 .study ol { padding-inline-start: var(--s24); margin: var(--s8) 0 0; }
 .study li + li { margin-top: var(--s16); }
 .study li details { margin-top: var(--s8); border-bottom: 1px solid var(--border); }
@@ -297,6 +296,29 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .sla-plan th, .sla-plan td { padding: var(--s8); text-align: left; vertical-align: top; border: 1px solid var(--border); }
 .sla-plan thead { background: var(--selected); }
 .sla-plan p { margin-top: var(--s16); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-enter { animation: project-enter 420ms cubic-bezier(.2,.7,.2,1) both; }
+  .study summary::after { transition: background-size 180ms ease; }
+  .study details[open] > :not(summary) { animation: detail-enter 240ms ease-out both; }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .study details { interpolate-size: allow-keywords; }
+    .study details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 260ms ease, content-visibility 260ms allow-discrete;
+    }
+    .study details[open]::details-content { block-size: auto; }
+  }
+}
+@keyframes project-enter {
+  from { opacity: .58; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes detail-enter {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
 </style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><div class="reading-progress" aria-hidden="true"></div><main id="inicio"><div class="hero"><div class="wrap"><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos operacionais e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div></div>
 <section class="wrap" id="sobre"><div class="about-copy"><h2>Sobre mim</h2><p class="muted">Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p class="muted">Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p></div></section>
 <div class="wrap career-summary"><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações, com atuação em auditoria e controles internos.</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div></div></div>
@@ -367,4 +389,15 @@ addEventListener('scroll', scheduleNavigation, { passive: true });
 addEventListener('resize', scheduleNavigation);
 addEventListener('pageshow', scheduleNavigation);
 
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('project-enter');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -18px 0px' });
+  document.querySelectorAll('#projetos article').forEach(project => observer.observe(project));
+}
 </script></div></body></html>
