@@ -267,6 +267,22 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .sla-metric h4 { margin-block: var(--s8); color: var(--accent); font: 500 var(--t1)/1.25 var(--font-display); }
 .sla-detail { margin-top: var(--s16); padding-top: var(--s8); border-top: 1px solid var(--border); }
 @media (max-width: 660px) { .sla-columns { grid-template-columns: minmax(0,1fr); } }
+
+.site-shell { isolation: isolate; }
+.site-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 -5rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .19;
+  background: repeating-linear-gradient(135deg, transparent 0 23px, var(--border) 23px 24px);
+  mask-image: linear-gradient(to right, #000, transparent 12%, transparent 88%, #000);
+  transform: translateY(var(--background-offset, 0px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell::before { transform: none; }
+}
 </style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><main id="inicio"><div class="hero"><div class="wrap"><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos operacionais e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div></div>
 <section class="wrap" id="sobre"><div class="about-copy"><h2>Sobre mim</h2><p class="muted">Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p class="muted">Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p></div></section>
 <div class="wrap career-summary"><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações, com atuação em auditoria e controles internos.</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div></div></div>
@@ -299,7 +315,12 @@ const menu = document.querySelector('.mobile-navigation');
 const links = [...document.querySelectorAll('nav a')];
 const sections = [...document.querySelectorAll('main > section[id]')];
 
+const pageShell = document.querySelector('.site-shell');
+
 function updateNavigation() {
+  const scrollRange = document.documentElement.scrollHeight - innerHeight;
+  const progress = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
+  pageShell.style.setProperty('--background-offset', `${-80 * progress}px`);
   const offset = document.querySelector('.nav').offsetHeight + 64;
   const current = sections.findLast(section => section.getBoundingClientRect().top <= offset);
   const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
