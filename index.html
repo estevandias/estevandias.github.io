@@ -426,17 +426,17 @@ main { padding-top: 0; }
 
 /* Retrato editorial */
 #theme-switch:checked ~ .site-shell {
-  --bg:#fffefa; --surface:#f6f3ee; --accent:#514941; --text:#252321;
-  --muted:#605a55; --selected:#ece8e1; --border:#d4cec6;
+  --bg:#fff; --surface:#f3f6fb; --accent:#254f92; --text:#142540;
+  --muted:#4b596c; --selected:#e7eef8; --border:#c6d1df;
 }
 #theme-switch:not(:checked) ~ .site-shell {
-  --bg:#201f1e; --surface:#2b2927; --accent:#e5d9ca; --text:#faf7f2;
-  --muted:#cbc5bf; --selected:#38342f; --border:#615c56;
+  --bg:#171e2a; --surface:#222d3e; --accent:#a9c5ff; --text:#eef3fa;
+  --muted:#bdc9d9; --selected:#293f65; --border:#54627a;
 }
 .hero::before, .site-shell::before { content:none; }
 .hero { min-height:0; text-align:left; padding-block:clamp(3rem,8vw,7rem); }
 .hero h1 { font:400 clamp(2.7rem,7vw,6.5rem)/1.02 Georgia,serif; letter-spacing:-.052em; margin-bottom:1.5rem; }
-.hero h1 > span:last-child { font-style:italic; color:var(--text); }
+.hero h1 > span:last-child { font-style:italic; color:var(--accent); }
 .hero .lead { margin-inline:0; }
 #sobre .about-copy { border-top:1px solid var(--border); background:transparent; border-radius:0; padding:clamp(1.5rem,4vw,3rem) 0 0; }
 .about-copy h2 { font:400 clamp(2rem,4vw,3.6rem)/1.08 Georgia,serif; }
