@@ -345,42 +345,14 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
     radial-gradient(ellipse at 82% 19%, color-mix(in srgb, var(--accent) 23%, transparent), transparent 39%),
     radial-gradient(ellipse at 9% 80%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 36%);
 }
-.motion-toggle {
-  flex: 0 0 var(--touch);
-  min-height: var(--touch);
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-.motion-play-mark, .motion-toggle[aria-pressed="true"] .motion-pause-mark { display: none; }
-.motion-toggle[aria-pressed="true"] .motion-play-mark { display: inline; }
-.motion-paused::before { animation-play-state: paused !important; }
-.motion-paused :is(.project-enter,.hero h1 > span,.hero .lead,.study details[open] > :not(summary)) { animation: none !important; }
-.motion-paused .study details::details-content, .motion-paused .study summary::after { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   .site-shell::before { animation: ambient-motion 12s ease-in-out infinite alternate; }
-  @media (max-width: 900px) {
-    .motion-ready .mobile-links { inset-inline-end: calc(-2 * var(--touch) - 2 * var(--s16)); }
-  }
-  @media (max-width: 660px) {
-    .motion-ready .mobile-links { inset-inline-end: calc(-2 * var(--touch) - 2 * var(--s8)); }
-  }
-  @media (max-width: 360px) {
-    .motion-ready .mobile-navigation summary > span { display: none; }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .motion-toggle { display: none; }
 }
 @keyframes ambient-motion {
   from { transform: translate3d(2%, -3%, 0) scale(1); }
   to { transform: translate3d(-6%, 6%, 0) scale(1.14); }
 }
-</style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label><button class="motion-toggle" type="button" hidden aria-label="Pausar animações" aria-pressed="false" title="Pausar animações"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="motion-pause-mark" d="M9 5v14m6-14v14"/><path class="motion-play-mark" d="m9 5 11 7-11 7z"/></svg></button></div></header><div class="reading-progress" aria-hidden="true"></div><main id="inicio"><div class="hero"><div class="wrap"><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos operacionais e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div></div>
+</style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><div class="reading-progress" aria-hidden="true"></div><main id="inicio"><div class="hero"><div class="wrap"><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos operacionais e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div></div>
 <section class="wrap" id="sobre"><div class="about-copy"><h2>Sobre mim</h2><p class="muted">Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p class="muted">Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p></div></section>
 <div class="wrap career-summary"><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações, com atuação em auditoria e controles internos.</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div></div></div>
 <section class="wrap practice" aria-labelledby="areas-title"><div class="areas-panel"><div class="areas-heading"><h2 id="areas-title">Áreas de atuação</h2></div><div class="areas-grid"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div></div></div></section>
@@ -450,15 +422,6 @@ addEventListener('scroll', scheduleNavigation, { passive: true });
 addEventListener('resize', scheduleNavigation);
 addEventListener('pageshow', scheduleNavigation);
 
-
-const motionToggle = document.querySelector('.motion-toggle');
-motionToggle.hidden = false;
-pageShell.classList.add('motion-ready');
-motionToggle.addEventListener('click', () => {
-  const paused = pageShell.classList.toggle('motion-paused');
-  motionToggle.setAttribute('aria-pressed', String(paused));
-  motionToggle.title = paused ? 'Retomar animações' : 'Pausar animações';
-});
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
