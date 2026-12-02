@@ -352,6 +352,77 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
   from { transform: translate3d(2%, -3%, 0) scale(1); }
   to { transform: translate3d(-6%, 6%, 0) scale(1.14); }
 }
+
+/* Abertura e estudos */
+:root { --content: 75rem; --card-radius: 1rem; --display-sans: Arial, sans-serif; }
+#theme-switch:checked ~ .site-shell { --bg: #fff; --surface: #f3f6fb; --text: #142540; --accent: #254f92; }
+.nav { background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(12px); }
+.links { gap: var(--s8); }
+.links a { padding-inline: var(--s8); border-radius: .5rem; }
+.links a[aria-current] { background: var(--surface); text-decoration: none; }
+main { padding-top: 0; }
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(38rem,72svh);
+  padding-block: clamp(4rem,10vw,8rem);
+  text-align: center;
+  overflow: clip;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--border) 1px,transparent 1px),
+                    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at 50% 45%,#000,transparent 72%);
+  opacity: .38;
+}
+.hero h1 { font-family: var(--display-sans); font-weight: 700; letter-spacing: -.065em; font-size: clamp(2.7rem,7vw,6rem); line-height: 1.02; }
+.hero .lead { margin-inline: auto; max-width: 52ch; }
+#sobre .about-copy {
+  grid-template-columns: minmax(0,1fr) minmax(0,2.35fr);
+  gap: var(--s24) var(--s40);
+  padding: clamp(var(--s24),5vw,var(--s64));
+  background: var(--surface);
+  border-radius: var(--card-radius);
+}
+.about-copy h2 { grid-column: 1; grid-row: span 2; font-family: var(--display-sans); font-weight: 700; }
+.about-copy p { grid-column: 2; max-width: 64ch; }
+.about-copy p:first-of-type { font-size: clamp(1.125rem,2.1vw,1.5rem); color: var(--text); }
+.practice .areas-panel { border-radius: var(--card-radius); overflow: clip; }
+.areas-heading { border-radius: 0; }
+.case-pair { gap: var(--s24); }
+.study, .result-feature { border: 1px solid var(--border); border-radius: var(--card-radius); background: var(--surface); padding: var(--panel-space); }
+.study > details { padding-block: var(--s8); }
+.case-visual {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap: var(--s8);
+  margin-bottom: var(--s24);
+  padding: clamp(var(--s16),4vw,var(--s40));
+  border-radius: .65rem;
+  background: #15284a;
+  color: #f0f5ff;
+}
+.case-visual span { display: grid; gap: var(--s8); align-content: start; padding: var(--s16); border-top: 2px solid #86adf5; background: #213a63; }
+.case-visual i { color: #a9c5ff; font: 600 .8125rem/1.2 monospace; }
+.case-visual--sla { background: #243554; }
+.case-visual--power { background: #192c44; margin-bottom: 0; }
+.contact { border-radius: var(--card-radius); }
+@media (max-width: 660px) {
+  .hero { min-height: 0; }
+  #sobre .about-copy { grid-template-columns: minmax(0,1fr); }
+  #sobre .about-copy > * { grid-column: 1; grid-row: auto; }
+  .result-feature { display: grid; }
+  .case-visual { gap: .375rem; }
+  .case-visual span { display: flex; align-items: center; padding: var(--s8); }
+}
 </style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio"><span>Estevan Dias<small>Governança de TI</small></span></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav><details class="mobile-navigation"><summary aria-label="Abrir ou fechar navegação"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="19"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre"><span class="nav-title">Sobre mim</span></a><a href="#projetos"><span class="nav-title">Projetos</span></a><a href="#experiencia"><span class="nav-title">Experiência</span></a><a href="#formacao"><span class="nav-title">Formação</span></a><a href="#competencias"><span class="nav-title">Competências</span></a><a href="#contato"><span class="nav-title">Contato</span></a></nav></details><label aria-label="Alternar tema claro e escuro" class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header><div class="reading-progress" aria-hidden="true"></div><main id="inicio"><div class="hero"><div class="wrap"><div class="eyebrow">Analista de Governança de TI</div><h1><span class="hero-opening">A governança <span class="hero-verb">começa</span></span> <span>na operação.</span></h1><p class="lead hero-mobile-intro">Analiso fluxos operacionais e indicadores de desempenho para identificar gargalos e orientar melhorias nos serviços de TI.</p></div></div>
 <section class="wrap" id="sobre"><div class="about-copy"><h2>Sobre mim</h2><p class="muted">Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p class="muted">Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p></div></section>
 <div class="wrap career-summary"><div class="strip"><div class="stat"><b>10 anos</b><span>Experiência em operações, com atuação em auditoria e controles internos.</span></div><div class="stat"><b>3 anos</b><span>Atuação como supervisor de processos</span></div></div></div>
@@ -359,7 +430,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 <section class="wrap" id="projetos"><div class="section-top"><div><h2>Projetos e estudos de caso</h2></div></div>
 
 <div class="case-pair">
-<article class="study" data-category="operacoes"><span class="result-context">Hotelaria · Conciliação de caixa</span>
+<article class="study" data-category="operacoes"><div class="case-visual case-visual--cash" aria-hidden="true"><span><i>01</i>Recebimentos</span><span><i>02</i>Conferência de caixa</span><span><i>03</i>Tratamento de desvios</span></div><span class="result-context">Hotelaria · Conciliação de caixa</span>
 <h3>O saldo confere. E a forma de pagamento?</h3>
 <p>No fim do turno, o total recebido bate com o relatório da recepção. Na conferência por forma de pagamento, a recepção percebe que uma venda no cartão entrou como dinheiro.</p>
 <details><summary>Ver o roteiro de conferência</summary><ol>
@@ -369,7 +440,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 <details name="cash-path"><summary>Lançamento em duplicidade</summary><p>Se houver dois lançamentos para um único recebimento, a supervisão verifica a conta e o comprovante antes de autorizar a regularização. Se houver duas cobranças efetivas, o caso segue para o financeiro verificar a restituição cabível.</p></details>
 <details name="cash-path"><summary>Diferença sem comprovação</summary><p>A recepção mantém a diferença em aberto e registra o valor, a modalidade, os documentos já conferidos e o responsável pela apuração. Na passagem do turno, a supervisão combina o prazo de retorno com o financeiro.</p></details></li>
 <li><strong>Formalizar o encerramento</strong><p>A supervisão encerra a ocorrência depois de documentar a causa e confirmar os saldos na nova conferência. Se a diferença continuar em aberto, a equipe seguinte recebe o turno com a pendência registrada.</p></li></ol></details></article>
-<article class="study" data-category="governanca"><span class="result-context">Governança de TI · Estudo de SLA</span>
+<article class="study" data-category="governanca"><div class="case-visual case-visual--sla" aria-hidden="true"><span><i>01</i>Indicador de SLA</span><span><i>02</i>Fila crítica</span><span><i>03</i>Priorização</span></div><span class="result-context">Governança de TI · Estudo de SLA</span>
 <h3>O SLA melhorou. Por que a fila ainda preocupa?</h3>
 <p>Neste exemplo, uma parcela maior dos chamados foi resolvida no prazo. Ao abrir a fila, a equipe ainda encontra incidentes críticos com o prazo vencido.</p>
 <details><summary>Ver a análise e a decisão</summary><ol>
@@ -378,7 +449,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 <li><strong>Priorizar os incidentes críticos</strong><p>Comece pelos incidentes de maior impacto. Nos críticos vencidos, confirme o que está travando a resolução com a equipe responsável e combine a próxima ação e o horário de retorno. Para os que estão perto de vencer, avalie o risco de atraso.</p></li>
 <li><strong>Conferir a fila na próxima revisão</strong><p>Veja quais incidentes foram resolvidos, quais continuam vencidos e quais acabaram de vencer. Com essa comparação, dá para saber se a fila crítica diminuiu e quais chamados ainda exigem ação.</p></li>
 </ol><div class="sla-plan"><h4 id="sla-plan-title">Plano de ação para a fila</h4><div class="sla-plan-scroll" role="region" aria-labelledby="sla-plan-title" tabindex="0"><table aria-labelledby="sla-plan-title"><thead><tr><th scope="col">Desvio ou risco</th><th scope="col">Ação</th><th scope="col">Responsável</th><th scope="col">Prazo</th><th scope="col">Evidência de conclusão</th></tr></thead><tbody><tr><th scope="row">Incidente crítico com prazo vencido</th><td>Confirmar o vencimento e registrar o impedimento e a próxima ação no chamado.</td><td>Equipe responsável pela resolução</td><td>Horário de retorno acordado na triagem</td><td>Registro da ação, horário da resolução e validação do restabelecimento.</td></tr><tr><th scope="row">Chamado próximo do vencimento</th><td>Revisar prioridade e capacidade. Escalar se houver risco de atraso.</td><td>Equipe responsável pelo atendimento</td><td>Antes do vencimento do prazo</td><td>Registro do encaminhamento e do retorno da equipe.</td></tr></tbody></table></div><p>Na próxima revisão, conferir os registros de cada ação. Se o chamado continuar aberto ou sem evidência de resolução, atualizar o plano com a próxima ação e um novo prazo de retorno.</p></div></details></article></div>
-<article class="result-feature" data-category="governanca"><div class="feature-copy"><div class="feature-meta"><span class="result-context">Governança de TI</span><span class="feature-status">Em desenvolvimento</span></div><h3>Painel de desempenho dos serviços de TI</h3><p>Estou montando um painel no Power BI para acompanhar o volume de chamados, os prazos de SLA e o que ainda está em aberto em cada frente de serviço.</p></div><div class="feature-scope"><div class="scope-services"><span>Service Desk</span><span>Field Services</span><span>Gestão de Acessos</span></div><div class="scope-indicators"><span class="result-label">Indicadores acompanhados</span><div><span>Volume de chamados</span><span>SLA e prazos</span><span>Backlog</span><span>Aberturas e conclusões</span></div></div></div><figure class="sla-view"><figcaption>Visões do painel</figcaption><div class="sla-columns"><div class="sla-metric"><span class="result-label">Chamados encerrados</span><h4>Resolvidos no prazo</h4><p>Percentual de chamados resolvidos no período que cumpriram o prazo de resolução.</p><p class="sla-detail">Detalhamento por frente de serviço e período.</p></div><div class="sla-metric"><span class="result-label">Fila de atendimento</span><h4>Críticos com prazo vencido</h4><p>Quantidade de chamados críticos ainda abertos após o vencimento do prazo de resolução.</p><p class="sla-detail">Detalhamento por equipe responsável e tempo de atraso.</p></div></div></figure></article>
+<article class="result-feature" data-category="governanca"><div class="case-visual case-visual--power" aria-hidden="true"><span><i>01</i>Chamados encerrados</span><span><i>02</i>Fila de atendimento</span></div><div class="feature-copy"><div class="feature-meta"><span class="result-context">Governança de TI</span><span class="feature-status">Em desenvolvimento</span></div><h3>Painel de desempenho dos serviços de TI</h3><p>Estou montando um painel no Power BI para acompanhar o volume de chamados, os prazos de SLA e o que ainda está em aberto em cada frente de serviço.</p></div><div class="feature-scope"><div class="scope-services"><span>Service Desk</span><span>Field Services</span><span>Gestão de Acessos</span></div><div class="scope-indicators"><span class="result-label">Indicadores acompanhados</span><div><span>Volume de chamados</span><span>SLA e prazos</span><span>Backlog</span><span>Aberturas e conclusões</span></div></div></div><figure class="sla-view"><figcaption>Visões do painel</figcaption><div class="sla-columns"><div class="sla-metric"><span class="result-label">Chamados encerrados</span><h4>Resolvidos no prazo</h4><p>Percentual de chamados resolvidos no período que cumpriram o prazo de resolução.</p><p class="sla-detail">Detalhamento por frente de serviço e período.</p></div><div class="sla-metric"><span class="result-label">Fila de atendimento</span><h4>Críticos com prazo vencido</h4><p>Quantidade de chamados críticos ainda abertos após o vencimento do prazo de resolução.</p><p class="sla-detail">Detalhamento por equipe responsável e tempo de atraso.</p></div></div></figure></article>
 <div class="result-grid"><article class="result-card" data-category="governanca"><div class="result-top"><span class="result-context">Governança de TI</span></div><h3>Relatórios executivos de Governança de TI</h3><p>Ajudo a preparar os books e apresentações executivas. Reúno os indicadores do período e registro quais desvios exigem acompanhamento.</p></article><article class="result-card" data-category="operacoes"><div class="result-top"><span class="result-context">Qualidade · Accor</span></div><h3>Controles, procedimentos e treinamento</h3><p>Escrevi e revisei procedimentos operacionais padrão (POPs) e treinei as equipes para usá-los na rotina do hotel.</p></article><article class="result-card" data-category="operacoes"><div class="result-top"><span class="result-context">Dados · Accor</span></div><h3>Gestão de indicadores operacionais e financeiros</h3><p>Acompanhei indicadores de Recepção, Alimentos e Bebidas, Governança e Administrativo. Reunia as informações para a gestão e para as auditorias.</p></article><article class="result-card" data-category="operacoes"><div class="result-top"><span class="result-context">Conformidade · Accor</span></div><h3>Auditoria e controles operacionais</h3><p>Conferia os registros do sistema com os dados das transações e tratava as diferenças encontradas nas auditorias de rotina.</p></article></div></section><section class="wrap" id="experiencia"><div class="section-top"><div><h2>Experiência profissional</h2></div></div><div><div class="timeline"><article class="job"><time>Nov/2026 – Atual</time><div><h3>Analista de Governança I</h3><p class="employer">Nava · Atuação para a AFIP</p><p>Acompanho os processos operacionais e analiso o cumprimento dos acordos de nível de serviço. Identifico oportunidades para melhorar a qualidade dos serviços de TI e consolido indicadores de desempenho em relatórios executivos.</p></div></article><article class="job"><time>Fev/2023 – Mai/2026</time><div><h3>Supervisor de Processos</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Responsável pelos controles operacionais, acompanhava os indicadores, revisava procedimentos e treinava as equipes para aplicá-los no dia a dia.</p></div></article><article class="job"><time>Mar/2017 – Jan/2023</time><div><h3>Anfitrião de Hospedagem</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Atendia hóspedes na recepção e fazia conciliações de caixa.</p></div></article><article class="job"><time>Abr/2016 – Fev/2017</time><div><h3>Jovem Aprendiz Administrativo</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Apoiava a equipe nas rotinas administrativas do hotel.</p></div></article><article class="job"><time>Mar/2015 – Mar/2016</time><div><h3>Estagiário Administrativo</h3><p class="employer">TJSP</p><p>Controle documental e suporte administrativo.</p></div></article></div></div></section><section class="wrap" id="formacao"><div class="section-top"><div><h2>Formação acadêmica</h2></div></div><div class="education skill"><div><h3>Análise e Desenvolvimento de Sistemas</h3><p class="muted">Universidade São Judas Tadeu</p></div><span class="completion">Concluído</span></div></section><section class="wrap" id="competencias"><div class="section-top"><div><h2>Competências e ferramentas</h2></div></div><div class="skills"><div class="skill"><h3>Processos e qualidade</h3><p>Mapeamento de processos, BPMN, melhoria contínua, auditoria operacional, controles internos, procedimentos Operacionais Padrão (POPs), treinamento e capacitação de equipes, padronização de processos, análise de causa raiz, gestão de não conformidades, planos de ação (5W2H).</p></div><div class="skill"><h3>Governança de TI e ITSM</h3><p>ITIL 4, ITSM, gestão de SLAs, gestão de incidentes, gestão de requisições, gestão de problemas, gestão de acessos, indicadores de desempenho (KPIs), qualidade dos serviços de TI, melhoria contínua, relatórios executivos.</p></div><div class="skill tools-card"><h3>Ferramentas e tecnologias</h3><div class="tool-groups"><div class="tool-group"><h4>Análise de dados</h4><ul class="tool-list" role="list"><li>Microsoft Excel</li><li>Power BI</li></ul></div><div class="tool-group"><h4>Documentação e apresentações</h4><ul class="tool-list" role="list"><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul></div><div class="tool-group"><h4>Mapeamento de processos</h4><ul class="tool-list" role="list"><li>Bizagi Modeler</li></ul></div><div class="tool-group"><h4>Gestão de serviços de TI</h4><ul class="tool-list" role="list"><li>TOPdesk</li><li>Lecom</li><li>Twilio</li></ul></div><div class="tool-group"><h4>Sistemas de gestão</h4><ul class="tool-list" role="list"><li>OPERA Cloud</li></ul></div></div></div><div class="skill" id="ia"><h3>IA na revisão de relatórios</h3><p>Confiro os indicadores e registro os desvios antes de usar IA para montar o rascunho do resumo executivo. Antes de compartilhar, comparo números, prazos e responsáveis com o registro original.</p></div></div></section><section class="wrap" id="contato"><div class="contact"><div class="contact-copy"><h2>Contato</h2><p>Se quiser conversar sobre um projeto de governança de TI ou sobre algum processo que precisa melhorar, pode me chamar.</p></div><div class="contact-actions"><a href="mailto:estevandias@hotmail.com"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="19"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Enviar e-mail</a><a aria-label="Enviar mensagem pelo WhatsApp (abre em nova aba)" class="outline whatsapp-link" href="https://wa.me/5511964526385" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-4Z"></path><path d="M9 7.6c-.7 0-1.3.8-1.3 1.7 0 2.5 3.5 6 6 6 .9 0 1.7-.6 1.7-1.3l-2.2-1.2-.9 1a7 7 0 0 1-3-3l1-.9L9 7.6Z"></path></svg>WhatsApp</a></div></div></section></main><footer class="footer"><div class="wrap"><span>© Estevan Dias</span></div></footer><script>
 const menu = document.querySelector('.mobile-navigation');
 const links = [...document.querySelectorAll('nav a')];
