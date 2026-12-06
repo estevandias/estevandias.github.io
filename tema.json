@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "estevan-dias",
+  "type": "registry:theme",
+  "cssVars": {
+    "light": {
+      "background": "#ffffff",
+      "foreground": "#142540",
+      "card": "#f3f6fb",
+      "card-foreground": "#142540",
+      "primary": "#254f92",
+      "primary-foreground": "#ffffff",
+      "muted": "#f3f6fb",
+      "muted-foreground": "#4b596c",
+      "border": "#c6d1df",
+      "ring": "#254f92"
+    },
+    "dark": {
+      "background": "#171e2a",
+      "foreground": "#eef3fa",
+      "card": "#222d3e",
+      "card-foreground": "#eef3fa",
+      "primary": "#a9c5ff",
+      "primary-foreground": "#171e2a",
+      "muted": "#222d3e",
+      "muted-foreground": "#bdc9d9",
+      "border": "#54627a",
+      "ring": "#a9c5ff"
+    }
+  }
+}
