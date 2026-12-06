@@ -470,7 +470,8 @@ main { padding-top: 0; }
   }
 }
 
-.headline-cycle { display:grid; }
+.hero h1 > .headline-cycle:last-child { display:grid; }
+.headline-cycle i { min-width:0; }
 .headline-cycle i { grid-area:1/1; opacity:0; }
 .headline-cycle i:first-child { opacity:1; }
 @media(prefers-reduced-motion:no-preference) {
@@ -478,10 +479,10 @@ main { padding-top: 0; }
   .headline-cycle i:nth-child(2) { animation-delay:-6s; }
   .headline-cycle i:nth-child(3) { animation-delay:-3s; }
   @keyframes headline-turn {
-    0%,26% {opacity:1;transform:none;filter:blur(0)}
-    33%,62% {opacity:0;transform:translateY(-.22em);filter:blur(3px)}
-    63%,94% {opacity:0;transform:translateY(.22em);filter:blur(3px)}
-    100% {opacity:1;transform:none;filter:blur(0)}
+    0%,26% {opacity:1;transform:none}
+    33%,62% {opacity:0;transform:translateY(-.22em)}
+    63%,94% {opacity:0;transform:translateY(.22em)}
+    100% {opacity:1;transform:none}
   }
   :is(.about-copy > *, .area-card, .job, #projetos article).project-enter { position:relative; }
   :is(.about-copy > *, .area-card, .job, #projetos article).project-enter::after {
