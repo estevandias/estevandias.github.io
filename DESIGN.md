@@ -1,5 +1,5 @@
 ---
-material: papel cinza-claro e grafite azulado
+material: fundo branco e grafite azulado
 profundidade: bordas finas
 cor_de_acao: azul cobalto
 tipografia: Georgia para títulos, Arial para leitura
@@ -14,9 +14,9 @@ Portfólio profissional de Governança de TI. O público é formado por recrutad
 
 ## Aparência
 
-O tema claro usa papel cinza-claro e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. Os links de e-mail e WhatsApp usam o mesmo tratamento visual, com ícones do mesmo tamanho. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
+O tema claro usa fundo branco e superfícies em cinza levemente azulado. No escuro, o fundo é grafite azulado. Bordas finas separam as superfícies. Links, foco e botões usam azul cobalto no tema claro e azul claro no escuro. Os links de e-mail e WhatsApp usam o mesmo tratamento visual, com ícones do mesmo tamanho. Georgia diferencia títulos de leitura e Arial mantém navegação, metadados e parágrafos legíveis, com fontes do próprio dispositivo.
 
-O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento segue uma base de 8 px e a grade usa 12 colunas no desktop. A referência de ritmo é o portfólio de [Gabriel Greco](https://gabrielgreco.com/pt). O conteúdo tem até 980 px de largura. As margens laterais variam de 16 a 40 px, e a distância entre seções vai de 48 a 88 px. Os números e as Áreas de atuação ficam próximos porque fazem parte da apresentação do perfil. Títulos e divisórias internas usam espaços menores, e os controles preservam as áreas de toque.
+O CSS define cores por função no início do arquivo. Os tamanhos seguem a escala de 16, 20, 25, 31, 39, 49, 61 e 76 px. Metadados usam 13 px. O espaçamento segue uma base de 8 px e a grade usa 12 colunas no desktop. A referência de ritmo é o portfólio de [Gabriel Greco](https://gabrielgreco.com/pt). O conteúdo tem até 1200 px incluindo as margens internas de largura. As margens laterais variam de 16 a 40 px, e a distância entre seções vai de 48 a 88 px. Os números e as Áreas de atuação ficam próximos porque fazem parte da apresentação do perfil. Títulos e divisórias internas usam espaços menores, e os controles preservam as áreas de toque.
 
 ## Composição por seção
 
@@ -37,3 +37,20 @@ Use títulos diretos e espaço de leitura variável para marcar mudanças de ass
 ## Verificação
 
 Abra a página em 360, 390 e 1440 px nos dois temas. Confira contraste, foco, toque de pelo menos 44 px, links do menu, filtros e detalhes dos estudos. Confira a página publicada após o deploy no GitHub Pages.
+
+## Marca, cores e movimento
+
+O cabeçalho da [referência de Juliana Barcelos](https://julianabarcelos.com.br/#sobre) apresenta uma marca tipográfica em duas linhas: nome e especialidade. Seu CSS usa Familjen Grotesk, Inter e JetBrains Mono, fundo branco, texto #2E2A33 e acentos #EC9466, #8FA8E8, #4F9A76, #EBA7C4 e #F0CD72.
+
+No portfólio de Estevan, a assinatura é “Estevan Dias” sobre “Governança de TI”. A manchete combina Georgia regular e itálica. As terminações animadas devem ocupar a mesma célula em todas as larguras de tela. Em movimento reduzido, fica visível “na operação.”.
+
+| Papel | Tema claro | Tema escuro |
+| --- | --- | --- |
+| Fundo | #FFFFFF | #171E2A |
+| Texto | #142540 | #EEF3FA |
+| Destaque e foco | #254F92 | #A9C5FF |
+| Superfície | #F3F6FB | #222D3E |
+| Texto secundário | #4B596C | #BDC9D9 |
+| Divisória | #C6D1DF | #54627A |
+
+[Variáveis do tema em formato shadcn](tema.json)
