@@ -422,10 +422,15 @@ main { padding-top: 0; }
 .case-visual span { background:transparent; border-top:1px solid var(--border); }
 .case-visual i { color:var(--muted); }
 @media(min-width:800px) {
-  .hero .wrap { display:grid; grid-template-columns:1.55fr 1fr; column-gap:6%; align-items:end; }
+  .hero .wrap {
+    display:grid;
+    grid-template-columns:1.55fr 1fr;
+    gap:var(--s16) 6%;
+    align-items:center;
+  }
   .hero .eyebrow { grid-column:1/-1; }
-  .hero h1 { margin-bottom:0; }
-  .hero .lead { margin-block-end:var(--s24); border-left:1px solid var(--border); padding-left:1.5rem; }
+  .hero h1 { margin-block:0; }
+  .hero .lead { border-left:1px solid var(--border); padding-left:1.5rem; }
 }
 
 .discipline-reel { grid-column:1/-1; justify-self:start; margin-top:1.6rem; padding-left:.75rem; border-left:3px solid currentColor; color:var(--accent); height:1.5rem; overflow:hidden; font:600 1rem/1.5rem var(--font-body); }
