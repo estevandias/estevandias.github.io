@@ -217,8 +217,33 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--heading-space); padding: var(--panel-space); background: var(--surface); }
 .contact-copy { flex: 1 1 19rem; }
 .contact-copy p { margin-top: var(--s8); max-width: 43ch; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: var(--s8) var(--s16); }
-.contact-actions a { display: flex; align-items: center; justify-content: center; gap: var(--s8); min-height: var(--s48); padding-inline: var(--s16); border-radius: var(--radius); font-weight: 700; }
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(8.75rem, 1fr));
+  gap: var(--s8);
+}
+.contact-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s8);
+  min-height: var(--s48);
+  padding: var(--s8) var(--s16);
+  border: 1px solid var(--accent);
+  border-radius: var(--s8);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact-actions a:hover { background: var(--selected); }
+.contact-actions svg { flex-shrink: 0; }
+.contact-actions .whatsapp-link {
+  border-color: #52ae85;
+  background: #176447;
+  color: #fff;
+}
+.contact-actions .whatsapp-link:hover { background: #124d37; }
 .footer { padding-block: var(--s16) var(--s40); font-size: var(--label); color: var(--muted); }
 
 @media (max-width: 900px) {
@@ -257,7 +282,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
   .job h3 { margin-top: var(--s8); }
   .education { flex-wrap: wrap; gap: var(--s8); }
   .skills > .skill, #ia { grid-column: 1; }
-  .contact-actions a { padding-inline: var(--s8); }
+  .contact-actions { flex: 1 1 100%; grid-template-columns: minmax(0, 1fr); }
   .footer { padding-block-end: var(--s32); }
 }
 .sla-view { grid-column: 1 / -1; margin: 0; }
