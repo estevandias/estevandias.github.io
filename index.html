@@ -127,8 +127,23 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
 .area-card + .area-card { border-top: 1px solid var(--border); }
 .area-card h3 { font: 700 var(--body)/1.4 var(--font-body); }
 .area-card p { margin-top: .25rem; font-size: .9375rem; line-height: 1.45; }
-.strip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s16); padding-top: var(--panel-space); border-top: 1px solid var(--border); }
-.stat:last-child { padding-inline-start: var(--s16); border-inline-start: 1px solid var(--border); }
+.strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s24);
+  padding-block-start: var(--panel-space);
+  padding-inline: var(--panel-space);
+  border-block-start: 1px solid var(--border);
+}
+.strip::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--panel-space) 0;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--border);
+}
 .stat b { display: block; font: var(--t3)/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
 .stat span { display: block; font-size: .9375rem; color: var(--muted); }
 
@@ -275,7 +290,7 @@ main > .career-summary, main > .practice { margin-block-start: var(--group-space
   .hero .lead { font-size: var(--body); }
   #sobre .about-copy { grid-template-columns: minmax(0,1fr); }
   .about-copy > * { grid-column: 1; grid-row: auto; }
-  .strip { padding-top: 0; border-top: 0; }
+  .strip { border-block-start: 0; }
   .result-feature, .skills { grid-template-columns: minmax(0,1fr); }
   .result-feature { gap: var(--s16); }
   .job { display: block; }
@@ -611,7 +626,7 @@ if ('IntersectionObserver' in window) {
       entry.target.classList.toggle('project-enter', entry.isIntersecting);
     }
   }, { rootMargin: '16px 0px 24px' });
-  document.querySelectorAll('.about-copy > *, .strip .stat, .areas-heading, .area-card, .section-top, #projetos article, .job, .education, .skill, .tool-list, .contact').forEach(element => observer.observe(element));
+  document.querySelectorAll('.about-copy > *, .areas-heading, .area-card, .section-top, #projetos article, .job, .education, .skill, .tool-list, .contact').forEach(element => observer.observe(element));
 }
 
 const pointerLight = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
