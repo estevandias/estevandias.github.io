@@ -11,7 +11,7 @@ Portfólio profissional de Governança de TI, lido por recrutadores e gestores, 
 
 ## Abertura
 
-A frase “A governança começa na operação.” fica ao lado de um quadro com a trajetória real: recepção, supervisão de processos e Governança de TI. A terminação alterna entre “na operação.”, “nos processos.” e “nos controles.”, sempre na mesma célula. O cartão central aparece uma vez, como uma comanda impressa. Com movimento reduzido, a frase fica em “na operação.” e o cartão já aparece pronto.
+A frase “A governança começa na operação.” fica ao lado de um quadro com a trajetória real: recepção, supervisão de processos e Governança de TI. A terminação alterna entre “na operação.”, “nos processos.” e “nos controles.”, sempre na mesma célula. As quatro etapas (jovem aprendiz, recepção, supervisão e Governança de TI) aparecem em ordem, uma vez por visita, conforme entram na tela: a ficha entra, o bilhete cola, a comanda é impressa com os itens marcados um a um e o carimbo fecha. Com movimento reduzido ou sem JavaScript, a frase fica em “na operação.” e o quadro já aparece completo.
 
 A abertura não tem botões. No celular, o cabeçalho tem o botão Menu. Não há botão de currículo nem troca de tema no cabeçalho.
 
@@ -33,6 +33,7 @@ A cor cheia fica na abertura, na faixa, nos números e no contato. As seções d
 
 ## Regras
 
+- O marca-texto amarelo grifa o fim dos títulos de seção e uma frase-chave por texto, em no máximo três textos da página.
 - As fontes ficam em `fonts/`, com as licenças.
 - Etiquetas usam no mínimo 13 px. Áreas de toque têm pelo menos 44 px.
 - Use somente fatos e números reais, confirmados no currículo ou por Estevan. Não use dados fictícios.

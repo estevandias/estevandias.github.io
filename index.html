@@ -54,7 +54,7 @@ a { color: var(--accent); text-underline-offset: .25em; }
 .skip:focus { position: fixed; z-index: 30; padding: 1rem; background: var(--bg); }
 .wrap { width: min(100%, 88rem); margin-inline: auto; padding-inline: var(--gutter); }
 section { padding-block: var(--space); }
-.kind, .tag, .result-context, .board small, .board-line, .job time, .ticket dt, .ticket-end, .receipt { font: 600 .8125rem/1.35 var(--mono); }
+.kind, .tag, .result-context, .board small, .board-line, .job time, .ticket-unit, .start { font: 600 .8125rem/1.35 var(--mono); }
 
 /* Cabeçalho */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--night); color: #ffffff; }
@@ -88,13 +88,7 @@ summary::-webkit-details-marker { display: none; }
 .note small, .ticket small { color: #4c4f5a; }
 .note p { margin-top: .625rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
 .ticket { position: relative; justify-self: end; width: min(90%, 25rem); margin-top: 2.25rem; padding: 1.375rem 1.5rem 1.25rem; transform: rotate(2deg); }
-.ticket::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 2.5rem; border-left: 2px dashed var(--sun); }
 .ticket-title { display: flex; justify-content: space-between; align-items: baseline; margin-top: .875rem; padding-bottom: .5rem; border-bottom: 2px solid; font: 800 clamp(2rem, 3.4vw, 3rem)/1 var(--display); text-transform: uppercase; }
-.ticket-what { margin-top: .875rem; font: 800 1.75rem/1.1 var(--display); text-transform: uppercase; }
-.ticket dl { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-block: .875rem; border-block: 1.5px dashed #a5a8b4; }
-.ticket dt { color: #4c4f5a; }
-.ticket dd { font-weight: 700; }
-.ticket-end { margin-top: .875rem; color: #23368c; }
 .receipt { justify-self: end; display: flex; justify-content: space-between; gap: 1.5rem; width: min(80%, 21rem); margin-top: 1.5rem; padding: .875rem 1.125rem; border: 1.5px solid var(--sun); border-radius: 6px; background: #14151a; color: #ffffff; }
 .band { background: var(--fill); color: #fff; }
 .band .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.125rem; font: 800 clamp(1.25rem, 2vw, 1.75rem)/1.2 var(--display); text-transform: uppercase; }
@@ -213,7 +207,6 @@ summary::-webkit-details-marker { display: none; }
   .stats div { padding: 1rem; }
   .stats dt { font-size: 2.125rem; white-space: nowrap; }
   .receipt { width: 94%; gap: .75rem; padding-inline: .875rem; }
-  .receipt > * { white-space: nowrap; }
   .ticket { padding-inline: 1.125rem; }
   .ticket-title { font-size: clamp(1.625rem, 8vw, 2.125rem); white-space: nowrap; }
   .stats dt { font-size: clamp(1.75rem, 8.6vw, 2.125rem); }
@@ -228,10 +221,7 @@ summary::-webkit-details-marker { display: none; }
   .cycle i { animation: terminacao 9s infinite both; }
   .cycle i:nth-child(2) { animation-delay: -6s; }
   .cycle i:nth-child(3) { animation-delay: -3s; }
-  .ticket { animation: imprimir 700ms cubic-bezier(.2, .8, .2, 1) 250ms both; }
 }
-/* O chamado sai como uma comanda impressa */
-@keyframes imprimir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-3rem 0 0 0); } }
 @keyframes terminacao {
   0%, 28% { opacity: 1; transform: none; }
   32%, 60% { opacity: 0; transform: translateY(-.25em); }
@@ -248,7 +238,6 @@ summary::-webkit-details-marker { display: none; }
 .note, .ticket { border: 1.5px solid #23368c; }
 .note { background: #ffdb57; }
 .note small { color: #4c4f5a; }
-.ticket::before { border-color: #23368c; margin-bottom: 1.5px; }
 .receipt { background: #23368c; border-color: #23368c; border-radius: 0; }
 .band { background: var(--pale); color: var(--text); border-block: 1.5px solid var(--line); }
 .band span:first-child { color: inherit; }
@@ -277,6 +266,50 @@ h2 em { color: inherit; background: linear-gradient(transparent 58%, #ffdb57 58%
 .study { border: 2px solid var(--edge); }
 :root { --edge: #23368c; --shade: #23368c; }
 h2 em { background: linear-gradient(transparent 12%, #ffdb57 12% 92%, transparent 92%); }
+
+/* Marca-texto: o fim dos títulos e uma frase-chave por texto */
+h2 em, mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h2 em { padding-inline: .07em; margin-inline: -.07em; }
+mark { padding: .08em .15em; margin-inline: -.15em; background: #ffdb57; color: inherit; font-weight: 600; }
+
+/* Quadro da trajetória: quatro etapas ligadas, da mais antiga para a atual */
+.start { justify-self: start; display: flex; justify-content: space-between; gap: 1.5rem; width: min(80%, 19rem); padding: .625rem .875rem; background: #eceffa; border: 2px solid #121d52; color: #14151a; }
+.link { justify-self: center; width: 2px; height: 1.875rem; margin-block: -.125rem; background: repeating-linear-gradient(#23368c 0 5px, transparent 5px 9px); }
+.hero .note, .hero .ticket, .hero .receipt, .start { position: relative; z-index: 1; margin-top: 0; }
+.checks { list-style: none; margin: .875rem 0 0; padding: 0; display: grid; gap: .5rem; font-weight: 600; line-height: 1.35; }
+.checks li { position: relative; padding-left: 1.75rem; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .15em; width: 1.125rem; height: 1.125rem; background: #ffdb57; }
+.checks li::after { content: ""; position: absolute; left: .375rem; top: .25em; width: .375rem; height: .6875rem; border: solid #14151a; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.ticket-unit { margin-top: 1rem; padding-top: .75rem; border-top: 1.5px dashed #a5a8b4; color: #23368c; }
+.hero .receipt { display: block; width: min(90%, 25rem); padding: 1rem 1.25rem 1.125rem; border: 2px solid #121d52; }
+.hero .receipt small { color: #ffdb57; }
+.receipt p { margin-top: .5rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+@media (max-width: 600px) {
+  .start { width: 86%; }
+  .hero .receipt { width: 94%; }
+}
+
+/* A classe .anima só entra com JavaScript e sem preferência por menos movimento */
+.anima .step { opacity: 0; }
+.anima .on { opacity: 1; }
+.anima .start.on { animation: chega 380ms cubic-bezier(.2, .8, .3, 1) both; }
+.anima .link.on { animation: desce 260ms linear both; }
+.anima .note.on { animation: cola 520ms cubic-bezier(.3, 1.5, .5, 1) both; }
+.anima .ticket.on { animation: imprime 900ms steps(14) both; }
+.anima .checks li::before { transform: scale(0); }
+.anima .checks li::after { clip-path: inset(0 100% 100% 0); }
+.anima .on .checks li::before { transform: none; transition: transform 220ms cubic-bezier(.3, 1.5, .5, 1) var(--d); }
+.anima .on .checks li::after { clip-path: inset(-3px); transition: clip-path 240ms ease-out calc(var(--d) + 120ms); }
+.checks li { --d: 650ms; }
+.checks li:nth-child(2) { --d: 950ms; }
+.checks li:nth-child(3) { --d: 1250ms; }
+.checks li:nth-child(4) { --d: 1550ms; }
+.anima .receipt.on { animation: carimba 460ms cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes chega { from { opacity: 0; transform: translateX(-1.25rem); } }
+@keyframes desce { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes cola { from { opacity: 0; transform: translateY(-1.5rem) rotate(5deg); } }
+@keyframes imprime { from { clip-path: inset(-4px -4px 100% -4px); } to { clip-path: inset(-4px -4px -4px -4px); } }
+@keyframes carimba { from { opacity: 0; transform: scale(1.18); } 60% { transform: scale(.98); } }
 </style></head><body><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a>
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio">Estevan Dias<small>Governança de TI</small></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a><a href="#contato">Contato</a></nav><details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a><a href="#contato">Contato</a></nav></details></div></header>
 <main id="inicio">
@@ -287,20 +320,24 @@ h2 em { background: linear-gradient(transparent 12%, #ffdb57 12% 92%, transparen
 </div>
 <div class="board dark">
 <div class="board-line"><span>Da operação à governança</span></div>
-<div class="note"><small><span>Recepção</span><span>Mar/2017</span></small><p>Atendia hóspedes e fazia a conciliação de caixa.</p></div>
-<div class="ticket"><small><span>Supervisão</span><span>Fev/2023</span></small><p class="ticket-title"><span>Processos</span><span>3 anos</span></p><p class="ticket-what">Controles e treinamento</p><dl><div><dt>Unidade</dt><dd>ibis Budget São João</dd></div><div><dt>Áreas</dt><dd>4</dd></div></dl><p class="ticket-end">Auditoria, POPs e indicadores</p></div>
-<div class="receipt"><span>Governança de TI</span><strong>Nava, 2026</strong></div>
+<div class="step start"><span>Jovem aprendiz</span><span>Abr/2016</span></div>
+<i class="step link" aria-hidden="true"></i>
+<div class="step note"><small><span>Recepção</span><span>Mar/2017</span></small><p>Atendia hóspedes e fazia a conciliação de caixa.</p></div>
+<i class="step link" aria-hidden="true"></i>
+<div class="step ticket"><small><span>Supervisão</span><span>Fev/2023</span></small><p class="ticket-title"><span>Processos</span><span>3 anos</span></p><ul class="checks" role="list"><li>Auditoria e controles</li><li>POPs e treinamento</li><li>Fluxos e gargalos</li><li>Indicadores de 4 áreas</li></ul><p class="ticket-unit">ibis Budget São João</p></div>
+<i class="step link" aria-hidden="true"></i>
+<div class="step receipt"><small><span>Governança de TI</span><span>Nov/2026</span></small><p>SLAs, fila de chamados e relatório executivo na Nava.</p></div>
 </div></div></div>
 <div class="band"><div class="wrap"><span>10 anos em operações</span><span>3 anos como supervisor</span><span>Hoje em Governança de TI</span></div></div>
 
-<section id="sobre"><div class="wrap split"><h2>Sobre mim</h2><div class="about"><p>Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p>Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p>
+<section id="sobre"><div class="wrap split"><h2>Sobre <em>mim</em></h2><div class="about"><p>Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p>Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, <mark>converso com as equipes que executam os processos</mark> para entender a origem dos desvios.</p>
 <dl class="stats"><div><dt>4 áreas</dt><dd>Controles operacionais de Recepção, Alimentos e Bebidas, Governança hoteleira e Administração.</dd></div><div><dt>3 funções</dt><dd>De jovem aprendiz a supervisor de processos no mesmo hotel.</dd></div></dl></div></div></section>
-<section class="pale" aria-labelledby="areas-title"><div class="wrap split"><h2 id="areas-title">Áreas de atuação</h2><div class="rows"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div><div class="area-card"><h3>IA generativa aplicada</h3><p>Testes de análise, gráficos e protótipos de dashboards interativos</p></div></div></div></section>
+<section class="pale" aria-labelledby="areas-title"><div class="wrap split"><h2 id="areas-title">Áreas de <em>atuação</em></h2><div class="rows"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div><div class="area-card"><h3>IA generativa aplicada</h3><p>Testes de análise, gráficos e protótipos de dashboards interativos</p></div></div></div></section>
 
 <section class="pale" id="projetos"><div class="wrap"><h2>Projetos e <em>estudos de caso</em></h2>
 <article class="study study--featured" id="estudo-sla"><header><p class="kind">Análise de SLA em Governança de TI</p><h3>O SLA melhorou. Por que a fila ainda preocupa?</h3></header>
 <div class="steps">
-<div><h4>1. Sinal</h4><p>O índice de SLA considera só os chamados encerrados. Ele pode subir enquanto incidentes críticos continuam abertos.</p></div>
+<div><h4>1. Sinal</h4><p>O índice de SLA considera só os chamados encerrados. Ele pode subir <mark>enquanto incidentes críticos continuam abertos.</mark></p></div>
 <div><h4>2. Investigação</h4><p>Por isso, a fila precisa de uma leitura separada, que mostre quais incidentes críticos já passaram do prazo na data de corte.</p></div>
 <div><h4>3. Decisão</h4><p>Priorizar os vencidos de maior impacto, registrar o que impede a resolução e combinar a próxima ação e o horário de retorno com o responsável. Na revisão seguinte, conferir se a fila crítica diminuiu.</p></div></div>
 <div class="views"><div><h4>SLA dos encerrados</h4><p><b>Mostra</b> quanto do que foi resolvido cumpriu o prazo.</p><p><b>Não mostra</b> o que continua aberto.</p></div><div><h4>Fila em aberto</h4><p><b>Mostra</b> os críticos vencidos e os que estão perto de vencer.</p><p><b>Orienta</b> o que a equipe resolve primeiro.</p></div></div>
@@ -311,7 +348,7 @@ h2 em { background: linear-gradient(transparent 12%, #ffdb57 12% 92%, transparen
 <li><strong>Conferir a fila na próxima revisão</strong><p>Veja quais incidentes foram resolvidos, quais continuam vencidos e quais acabaram de vencer. Com essa comparação, dá para saber se a fila crítica diminuiu e quais chamados ainda exigem ação.</p></li>
 </ol><div class="sla-plan"><h4 id="sla-plan-title">Plano de ação para a fila</h4><div class="sla-plan-scroll" role="region" aria-labelledby="sla-plan-title" tabindex="0"><table aria-labelledby="sla-plan-title"><thead><tr><th scope="col">Desvio ou risco</th><th scope="col">Ação</th><th scope="col">Responsável</th><th scope="col">Prazo</th><th scope="col">Evidência de conclusão</th></tr></thead><tbody><tr><th scope="row">Incidente crítico com prazo vencido</th><td>Confirmar o vencimento e registrar o impedimento e a próxima ação no chamado.</td><td>Equipe responsável pela resolução</td><td>Horário de retorno acordado na triagem</td><td>Registro da ação, horário da resolução e validação do restabelecimento.</td></tr><tr><th scope="row">Chamado próximo do vencimento</th><td>Revisar prioridade e capacidade. Escalar se houver risco de atraso.</td><td>Equipe responsável pelo atendimento</td><td>Antes do vencimento do prazo</td><td>Registro do encaminhamento e do retorno da equipe.</td></tr></tbody></table></div><p>Na próxima revisão, conferir os registros de cada ação. Se o chamado continuar aberto ou sem evidência de resolução, atualizar o plano com a próxima ação e um novo prazo de retorno.</p></div></details><details class="study-tools"><summary>Ver ferramentas em cada etapa</summary><ul><li><strong>TOPdesk</strong> para consultar a fila e conferir situação, prioridade e prazos.</li><li><strong>Power BI</strong> para acompanhar o SLA dos encerrados e a fila crítica em visões separadas.</li><li><strong>Bizagi Modeler com BPMN</strong> para mapear o fluxo de triagem, encaminhamento e escalonamento.</li></ul></details></article>
 <div class="pair"><article class="study"><header><p class="kind">Conciliação de caixa na hotelaria</p><h3>O saldo confere. E a forma de pagamento?</h3></header>
-<p>O total do turno pode bater com o relatório da recepção mesmo quando uma venda no cartão entrou como dinheiro. Por isso, a conferência também é feita por forma de pagamento.</p>
+<p>O total do turno pode bater com o relatório da recepção mesmo quando uma venda no cartão entrou como dinheiro. Por isso, <mark>a conferência também é feita por forma de pagamento.</mark></p>
 <ol class="mini-flow" aria-label="Etapas da conferência"><li>Recebimentos</li><li>Conferência de caixa</li><li>Tratamento de desvios</li></ol>
 <details><summary>Ver o roteiro de conferência</summary><ol>
 <li><strong>Apurar o movimento</strong><p>A recepção separa o fundo de troco, confere o numerário e compara os recebimentos registrados no sistema com o movimento de cada modalidade.</p></li>
@@ -328,8 +365,8 @@ h2 em { background: linear-gradient(transparent 12%, #ffdb57 12% 92%, transparen
 <div class="result-grid"><article class="result-card" data-category="governanca"><span class="result-context">Governança de TI</span><h3>Relatórios executivos de Governança de TI</h3><p>Ajudo a preparar os books e apresentações executivas. Reúno os indicadores do período e registro quais desvios exigem acompanhamento.</p></article><article class="result-card" data-category="operacoes"><span class="result-context">Qualidade · Accor</span><h3>Controles, procedimentos e treinamento</h3><p>Escrevi e revisei procedimentos operacionais padrão (POPs) e treinei as equipes para usá-los na rotina do hotel.</p></article><article class="result-card" data-category="operacoes"><span class="result-context">Dados · Accor</span><h3>Gestão de indicadores operacionais e financeiros</h3><p>Acompanhei indicadores de Recepção, Alimentos e Bebidas, Governança hoteleira e Administrativo. Reunia as informações para a gestão e para as auditorias.</p></article><article class="result-card" data-category="operacoes"><span class="result-context">Conformidade · Accor</span><h3>Auditoria e controles operacionais</h3><p>Conferia os registros do sistema com os dados das transações e tratava as diferenças encontradas nas auditorias de rotina.</p></article></div></div></section>
 
 <section id="experiencia"><div class="wrap split"><h2>Experiência <em>profissional</em></h2><div class="rows"><article class="job" id="cargo-analista"><time>Nov/2026 – Atual</time><div><h3>Analista de Governança I</h3><p class="employer">Nava · Atuação para a AFIP</p><p>Monitoro a fila de chamados dos serviços de TI, analiso o cumprimento dos SLAs e identifico chamados vencidos para apoiar a priorização. Registro desvios no diário de bordo e proponho melhorias com as equipes responsáveis. Todo mês, consolido os indicadores no relatório executivo e apresento os resultados à gestão.</p></div></article><article class="job" id="cargo-supervisor"><time>Fev/2023 – Mai/2026</time><div><h3>Supervisor de Processos</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Respondia pelos controles operacionais e acompanhava os indicadores da unidade. Mapeava fluxos e identificava gargalos para orientar planos de ação. Também elaborava e revisava POPs e treinava as equipes para aplicá-los no dia a dia.</p></div></article><article class="job" id="cargo-anfitriao"><time>Mar/2017 – Jan/2023</time><div><h3>Anfitrião de Hospedagem</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Atendia hóspedes na recepção e fazia conciliações de caixa.</p></div></article><article class="job" id="cargo-aprendiz"><time>Abr/2016 – Fev/2017</time><div><h3>Jovem Aprendiz Administrativo</h3><p class="employer">Accor · Atuação no ibis Budget São João</p><p>Apoiava a equipe nas rotinas administrativas do hotel.</p></div></article><article class="job" id="cargo-estagio"><time>Mar/2015 – Mar/2016</time><div><h3>Estagiário Administrativo</h3><p class="employer">TJSP</p><p>Controle documental e suporte administrativo.</p></div></article></div></div></section>
-<section class="sand" id="formacao"><div class="wrap split"><h2>Formação acadêmica</h2><div class="rows"><div class="education"><h3>Análise e Desenvolvimento de Sistemas</h3><p>Universidade São Judas Tadeu</p><p>Graduação concluída em dezembro de 2019</p></div></div></div></section>
-<section class="sand" id="competencias"><div class="wrap split"><h2>Competências e ferramentas</h2><div class="rows"><div class="skill"><h3>Processos e qualidade</h3><p>Mapeamento de processos, BPMN, melhoria contínua, auditoria operacional, controles internos, procedimentos operacionais padrão (POPs), treinamento e capacitação de equipes, padronização de processos, análise de causa raiz, gestão de não conformidades, planos de ação (5W2H).</p></div><div class="skill"><h3>Governança de TI e ITSM</h3><p>ITIL 4, ITSM, gestão de SLAs, gestão de incidentes, gestão de requisições, gestão de problemas, gestão de acessos, indicadores de desempenho (KPIs), qualidade dos serviços de TI, melhoria contínua, relatórios executivos.</p></div><div class="skill" id="ia"><h3>IA generativa</h3><p>Em diferentes projetos, uso IA generativa para testar abordagens de análise, criar gráficos que evidenciam tendências e desvios, prototipar dashboards interativos e estruturar a apresentação dos resultados.</p><ul class="tool-list" role="list"><li>ChatGPT</li><li>Claude</li><li>Microsoft Copilot</li></ul></div><div class="skill"><h3>Ferramentas e tecnologias</h3><div class="tool-groups"><div class="tool-group"><h4>Análise de dados</h4><ul class="tool-list" role="list"><li>Microsoft Excel</li><li>Power Query</li><li>Power BI</li></ul></div><div class="tool-group"><h4>Documentação e apresentações</h4><ul class="tool-list" role="list"><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul></div><div class="tool-group"><h4>Mapeamento de processos</h4><ul class="tool-list" role="list"><li>Bizagi Modeler</li><li>BPMN (notação de processos)</li></ul></div><div class="tool-group"><h4>Gestão de serviços de TI</h4><ul class="tool-list" role="list"><li>TOPdesk</li><li>ServiceNow</li><li>Lecom</li><li>Twilio</li></ul></div><div class="tool-group"><h4>Sistemas de gestão</h4><ul class="tool-list" role="list"><li>OPERA Cloud</li></ul></div></div></div></div></div></div></section>
+<section class="sand" id="formacao"><div class="wrap split"><h2>Formação <em>acadêmica</em></h2><div class="rows"><div class="education"><h3>Análise e Desenvolvimento de Sistemas</h3><p>Universidade São Judas Tadeu</p><p>Graduação concluída em dezembro de 2019</p></div></div></div></section>
+<section class="sand" id="competencias"><div class="wrap split"><h2>Competências e <em>ferramentas</em></h2><div class="rows"><div class="skill"><h3>Processos e qualidade</h3><p>Mapeamento de processos, BPMN, melhoria contínua, auditoria operacional, controles internos, procedimentos operacionais padrão (POPs), treinamento e capacitação de equipes, padronização de processos, análise de causa raiz, gestão de não conformidades, planos de ação (5W2H).</p></div><div class="skill"><h3>Governança de TI e ITSM</h3><p>ITIL 4, ITSM, gestão de SLAs, gestão de incidentes, gestão de requisições, gestão de problemas, gestão de acessos, indicadores de desempenho (KPIs), qualidade dos serviços de TI, melhoria contínua, relatórios executivos.</p></div><div class="skill" id="ia"><h3>IA generativa</h3><p>Em diferentes projetos, uso IA generativa para testar abordagens de análise, criar gráficos que evidenciam tendências e desvios, prototipar dashboards interativos e estruturar a apresentação dos resultados.</p><ul class="tool-list" role="list"><li>ChatGPT</li><li>Claude</li><li>Microsoft Copilot</li></ul></div><div class="skill"><h3>Ferramentas e tecnologias</h3><div class="tool-groups"><div class="tool-group"><h4>Análise de dados</h4><ul class="tool-list" role="list"><li>Microsoft Excel</li><li>Power Query</li><li>Power BI</li></ul></div><div class="tool-group"><h4>Documentação e apresentações</h4><ul class="tool-list" role="list"><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul></div><div class="tool-group"><h4>Mapeamento de processos</h4><ul class="tool-list" role="list"><li>Bizagi Modeler</li><li>BPMN (notação de processos)</li></ul></div><div class="tool-group"><h4>Gestão de serviços de TI</h4><ul class="tool-list" role="list"><li>TOPdesk</li><li>ServiceNow</li><li>Lecom</li><li>Twilio</li></ul></div><div class="tool-group"><h4>Sistemas de gestão</h4><ul class="tool-list" role="list"><li>OPERA Cloud</li></ul></div></div></div></div></div></div></section>
 <section class="contact dark" id="contato"><div class="wrap"><h2>Contato</h2><div><p>Se quiser conversar sobre um projeto de governança de TI ou sobre algum processo que precisa melhorar, pode me chamar.</p><div class="actions"><a class="button solid" href="mailto:estevandias@hotmail.com"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="19"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Enviar e-mail</a><a aria-label="Enviar mensagem pelo WhatsApp (abre em nova aba)" class="button solid" href="https://wa.me/5511964526385" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="19"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-4Z"></path><path d="M9 7.6c-.7 0-1.3.8-1.3 1.7 0 2.5 3.5 6 6 6 .9 0 1.7-.6 1.7-1.3l-2.2-1.2-.9 1a7 7 0 0 1-3-3l1-.9L9 7.6Z"></path></svg>WhatsApp</a><a class="button" href="Estevan-CV.pdf" download="Estevan-CV.pdf"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"></path></svg>Baixar currículo (PDF)</a></div></div></div></section>
 </main><footer class="footer"><div class="wrap">© Estevan Dias</div></footer></div><script>
 const slaPlan = document.querySelector('.sla-plan');
@@ -381,6 +418,35 @@ let frame = 0;
 function scheduleNavigation() {
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(updateNavigation);
+}
+
+// Trajetória: cada etapa espera a anterior terminar e só começa quando aparece na tela
+const board = document.querySelector('.board');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const steps = [...board.querySelectorAll('.step')];
+  const duration = { start: 420, link: 260, note: 620, ticket: 2050, receipt: 460 };
+  const seen = new Set();
+  let next = 0;
+  let busy = false;
+  const play = () => {
+    if (busy || next >= steps.length || !seen.has(steps[next])) return;
+    const step = steps[next++];
+    const kind = Object.keys(duration).find(name => step.classList.contains(name));
+    busy = true;
+    step.classList.add('on');
+    setTimeout(() => { busy = false; play(); }, duration[kind]);
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+        seen.add(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }
+    play();
+  }, { threshold: .3 });
+  board.classList.add('anima');
+  steps.forEach(step => observer.observe(step));
 }
 
 const menu = document.querySelector('.mobile-navigation');
