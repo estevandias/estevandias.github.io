@@ -2,7 +2,7 @@
 
 - Site publicado em https://estevandias.github.io/ pelo GitHub Pages. Repositório https://github.com/estevandias/estevandias.github.io, branch main.
 - O visual segue a referência https://kliky.com.br/, sem decoração de Natal, com títulos condensados em caixa alta e cores próprias: branco, azul-tinta e amarelo de marca-texto. Detalhes em DESIGN.md. O site tem somente o tema claro.
-- O conteúdo usa somente fatos reais do currículo, sem dados fictícios. A faixa após a abertura mostra os tempos de experiência, e Sobre mim traz as quatro áreas e as três funções no hotel.
+- O conteúdo usa somente fatos reais do currículo, sem dados fictícios. A faixa após a abertura mostra os 10 anos em operações de hotelaria (abr/2016 a mai/2026), com os 3 anos de supervisão contados dentro deles, e Sobre mim traz as quatro áreas e as três funções no hotel.
 - A seção Contato tem botões de e-mail e WhatsApp. O botão Baixar currículo (PDF) fica ao lado deles. No celular, o cabeçalho tem o botão Menu.
 - O download usa o nome Estevan-CV.pdf. Ao atualizar o PDF, confirme qual versão o usuário indicou e preserve o nome do download.
 - Depois de publicar uma mudança, confirme a conclusão do GitHub Pages e confira o resultado no site.
