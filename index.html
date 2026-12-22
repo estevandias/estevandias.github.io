@@ -260,7 +260,11 @@ h2 em { color: inherit; background: linear-gradient(transparent 58%, #ffdb57 58%
 .hero .board { border: 2px solid #121d52; box-shadow: 10px 10px 0 #121d52; }
 .note, .ticket { border: 2px solid #121d52; }
 .band { background: #ffdb57; color: #14151a; border: 0; }
-.band .wrap { flex-direction: column; align-items: center; gap: .375rem; padding-block: 1.5rem; font-size: clamp(1.125rem, 5.2vw, 1.625rem); text-align: center; }
+/* As três frases têm a mesma largura: começam e terminam no mesmo ponto */
+.band .wrap { display: grid; grid-template-columns: max-content; justify-content: center; gap: .375rem; padding-block: 1.5rem; font-size: clamp(1.125rem, 5.2vw, 1.625rem); }
+.band span { display: block; text-align: justify; text-align-last: justify; }
+.band span:first-child { letter-spacing: .038em; }
+.band span:last-child { letter-spacing: .023em; }
 .stats div, .views { background: #23368c; color: #fff; }
 .stats dt, .views h4 { color: #ffdb57; }
 .views > div + div { border-color: #ffdb57; }
@@ -281,12 +285,13 @@ h2 em { padding-inline: .07em; margin-inline: -.07em; }
 .checks li::before { content: ""; position: absolute; left: 0; top: .15em; width: 1.125rem; height: 1.125rem; background: #ffdb57; }
 .checks li::after { content: ""; position: absolute; left: .375rem; top: .25em; width: .375rem; height: .6875rem; border: solid #14151a; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
 .ticket-unit { margin-top: 1rem; padding-top: .75rem; border-top: 1.5px dashed #a5a8b4; color: #23368c; }
-.hero .receipt { display: block; width: min(90%, 25rem); padding: 1rem 1.25rem 1.125rem; border: 2px solid #121d52; }
+.hero .receipt { display: block; width: min(90%, 25rem); padding: 1.375rem 1.5rem 1.25rem; border: 2px solid #121d52; }
 .hero .receipt small { color: #ffdb57; }
-.receipt p { margin-top: .5rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.receipt .ticket-title { gap: .75rem; border-color: #ffdb57; }
+.receipt .ticket-unit { border-color: #8f9cd6; color: #ffdb57; }
 @media (max-width: 600px) {
   .start { width: 86%; }
-  .hero .receipt { width: 94%; }
+  .hero .receipt { width: 94%; padding-inline: 1.125rem; }
 }
 
 /* A classe .anima só entra com JavaScript e sem preferência por menos movimento */
@@ -326,7 +331,7 @@ h2 em { padding-inline: .07em; margin-inline: -.07em; }
 <i class="step link" aria-hidden="true"></i>
 <div class="step ticket"><small><span>Supervisão</span><span>Fev/2023</span></small><p class="ticket-title"><span>Processos</span><span>3 anos</span></p><ul class="checks" role="list"><li>Auditoria e controles</li><li>POPs e treinamento</li><li>Fluxos e gargalos</li><li>Indicadores de 4 áreas</li></ul><p class="ticket-unit">ibis Budget São João</p></div>
 <i class="step link" aria-hidden="true"></i>
-<div class="step receipt"><small><span>Governança de TI</span><span>Nov/2026</span></small><p>SLAs, fila de chamados e relatório executivo na Nava.</p></div>
+<div class="step receipt"><small><span>Analista I</span><span>Nov/2026</span></small><p class="ticket-title"><span>Governança</span><span>Hoje</span></p><ul class="checks" role="list"><li>SLAs e fila de chamados</li><li>Desvios e diário de bordo</li><li>Melhoria de fluxos</li><li>Relatório executivo</li></ul><p class="ticket-unit">Nava Serviços e Outsourcing</p></div>
 </div></div></div>
 <div class="band"><div class="wrap"><span>7 anos em operações de hotelaria</span><span>3 anos como supervisor de processos</span><span>Hoje, analista de governança de TI</span></div></div>
 
@@ -424,7 +429,7 @@ function scheduleNavigation() {
 const board = document.querySelector('.board');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const steps = [...board.querySelectorAll('.step')];
-  const duration = { start: 420, link: 260, note: 620, ticket: 2050, receipt: 460 };
+  const duration = { start: 420, link: 260, note: 620, ticket: 2050, receipt: 2050 };
   const seen = new Set();
   let next = 0;
   let busy = false;
