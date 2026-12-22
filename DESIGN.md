@@ -33,7 +33,7 @@ A cor cheia fica na abertura, na faixa, nos números e no contato. As seções d
 
 ## Regras
 
-- O marca-texto amarelo grifa o fim dos títulos de seção e uma frase-chave por texto, em no máximo três textos da página.
+- O marca-texto amarelo grifa somente o fim dos títulos de seção. Não use nos textos.
 - As fontes ficam em `fonts/`, com as licenças.
 - Etiquetas usam no mínimo 13 px. Áreas de toque têm pelo menos 44 px.
 - Use somente fatos e números reais, confirmados no currículo ou por Estevan. Não use dados fictícios.
