@@ -7,3 +7,4 @@
 - O download usa o nome Estevan-CV.pdf. Ao atualizar o PDF, confirme qual versão o usuário indicou e preserve o nome do download.
 - Depois de publicar uma mudança, confirme a conclusão do GitHub Pages e confira o resultado no site.
 - As três frases da faixa têm a mesma largura, alinhadas nas duas bordas. O cartão atual da trajetória (Governança) segue o mesmo formato do cartão de Processos, em azul.
+- Escreva sempre “Governança de TI”, nunca “Governança” sozinha. Exceções: “Governança hoteleira” (setor do hotel) e o cargo oficial “Analista de Governança I”.

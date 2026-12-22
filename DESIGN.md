@@ -11,7 +11,7 @@ Portfólio profissional de Governança de TI, lido por recrutadores e gestores, 
 
 ## Abertura
 
-A frase “A governança começa na operação.” fica ao lado de um quadro com a trajetória real: recepção, supervisão de processos e Governança de TI. A terminação alterna entre “na operação.”, “nos processos.” e “nos controles.”, sempre na mesma célula. As quatro etapas (jovem aprendiz, recepção, supervisão e Governança de TI) aparecem em ordem, uma vez por visita, conforme entram na tela: a ficha entra, o bilhete cola, a comanda é impressa com os itens marcados um a um e o carimbo fecha. Com movimento reduzido ou sem JavaScript, a frase fica em “na operação.” e o quadro já aparece completo.
+A frase “A Governança de TI começa na operação.” fica ao lado de um quadro com a trajetória real: recepção, supervisão de processos e Governança de TI. A terminação alterna entre “na operação.”, “nos processos.” e “nos controles.”, sempre na mesma célula. As quatro etapas (jovem aprendiz, recepção, supervisão e Governança de TI) aparecem em ordem, uma vez por visita, conforme entram na tela: a ficha entra, o bilhete cola, a comanda é impressa com os itens marcados um a um e o carimbo fecha. Com movimento reduzido ou sem JavaScript, a frase fica em “na operação.” e o quadro já aparece completo.
 
 A abertura não tem botões. No celular, o cabeçalho tem o botão Menu. Não há botão de currículo nem troca de tema no cabeçalho.
 
