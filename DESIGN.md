@@ -1,7 +1,7 @@
 ---
-material: papel creme e blocos azul-marinho
+material: papel branco, azul de caneta e amarelo de marca-texto
 profundidade: contorno e sombra dura, sem desfoque
-cor_de_acao: laranja queimado
+cor_de_acao: azul-tinta e amarelo
 tipografia: Barlow Condensed 800 em títulos, DM Sans na leitura, IBM Plex Mono em etiquetas
 ---
 
@@ -13,22 +13,23 @@ Portfólio profissional de Governança de TI, lido por recrutadores e gestores, 
 
 A frase “A governança começa na operação.” fica ao lado de um quadro com a trajetória real: recepção, supervisão de processos e Governança de TI. A terminação alterna entre “na operação.”, “nos processos.” e “nos controles.”, sempre na mesma célula. O cartão central aparece uma vez, como uma comanda impressa. Com movimento reduzido, a frase fica em “na operação.” e o cartão já aparece pronto.
 
-A abertura não tem botões, e no celular o cabeçalho não tem menu.
+A abertura não tem botões. No celular, o cabeçalho tem o botão Menu. Não há botão de currículo nem troca de tema no cabeçalho.
 
 ## Cores
 
-| Papel | Tema claro | Tema escuro |
-| --- | --- | --- |
-| Fundo | #FFF9ED | #0B1224 |
-| Projetos | #DDE7F6 | #142142 |
-| Formação e competências | #F0E5D1 | #101A34 |
-| Blocos escuros | #111B33 | #1A2850 |
-| Texto | #111B33 | #FBF3E2 |
-| Destaque em texto | #C93315 | #FF9478 |
-| Botões e faixa | #C93315 | #C93315 |
-| Apoio | #FFD98A | #FFD98A |
+A paleta parte do material de conferência e auditoria: papel, caneta e marca-texto. O site tem somente o tema claro.
 
-As cores ficam no início do CSS, por função. As classes `.dark`, `.pale` e `.sand` trocam o conjunto em cada bloco. Evite combinar verde e vermelho, que remete ao Natal.
+| Papel | Cor |
+| --- | --- |
+| Fundo e cartões | #FFFFFF |
+| Áreas de atuação | #ECEFFA |
+| Cabeçalho, abertura, números, bordas e contato | #23368C |
+| Faixa, grifos, botão do menu e currículo | #FFDB57 |
+| Sombra e contorno sobre azul | #121D52 |
+| Texto | #14151A |
+| Texto secundário | #4C4F5A |
+
+A cor cheia fica na abertura, na faixa, nos números e no contato. As seções de leitura permanecem brancas. O azul elétrico e o amarelo neon foram testados e recusados por serem fortes demais. A versão só com fundo branco foi recusada por perder personalidade.
 
 ## Regras
 
@@ -40,4 +41,4 @@ As cores ficam no início do CSS, por função. As classes `.dark`, `.pale` e `.
 
 ## Verificação
 
-Abra a página em 360, 390, 1000 e 1440 px nos dois temas. Confira contraste, foco, links do cabeçalho e detalhes dos estudos. Depois do deploy, confira a página publicada.
+Abra a página em 360, 390, 1000 e 1440 px. Confira contraste, foco, links do cabeçalho e detalhes dos estudos. Depois do deploy, confira a página publicada.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport"><meta content="Portfólio profissional de Estevan Dias — Governança de TI, processos, dados e inteligência artificial aplicada." name="description"><title>Estevan Dias | Governança, Processos &amp; IA</title>
 <link rel="canonical" href="https://estevandias.github.io/"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://estevandias.github.io/"><meta property="og:title" content="Estevan Dias, Analista de Governança de TI"><meta property="og:description" content="Dez anos em operações, com auditoria e controles internos, agora aplicados à Governança de TI."><meta property="og:image" content="https://estevandias.github.io/compartilhar.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A governança começa na operação. Estevan Dias, Analista de Governança de TI."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://estevandias.github.io/"><meta property="og:title" content="Estevan Dias, Analista de Governança de TI"><meta property="og:description" content="Dez anos em operações, com auditoria e controles internos, agora aplicados à Governança de TI."><meta property="og:image" content="https://estevandias.github.io/compartilhar.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A governança começa na operação. Estevan Dias, Analista de Governança de TI."><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
@@ -10,40 +10,27 @@
 
 /* Cores por função. Os blocos .dark, .pale e .sand trocam o conjunto. */
 :root {
-  --bg: #fff9ed;
-  --pale: #dde7f6;
-  --sand: #f0e5d1;
-  --card: #fffdf8;
-  --text: #111b33;
-  --muted: #47516a;
-  --line: #c3c4c6;
-  --edge: #111b33;
-  --accent: #c93315;
-  --fill: #c93315;
-  --night: #111b33;
-  --sun: #ffd98a;
+  --bg: #ffffff;
+  --pale: #eceffa;
+  --sand: #ffffff;
+  --card: #ffffff;
+  --text: #14151a;
+  --muted: #4c4f5a;
+  --line: #c5c8d3;
+  --edge: #14151a;
+  --accent: #23368c;
+  --fill: #23368c;
+  --night: #14151a;
+  --sun: #ffdb57;
   --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --mono: "IBM Plex Mono", Consolas, monospace;
   --gutter: clamp(1rem, 5vw, 4.5rem);
   --space: clamp(4rem, 8vw, 7.5rem);
   color-scheme: light;
 }
-:root:has(#theme-switch:not(:checked)) {
-  --bg: #0b1224;
-  --pale: #142142;
-  --sand: #101a34;
-  --card: #1b2a51;
-  --text: #fbf3e2;
-  --muted: #bcc5da;
-  --line: #43517a;
-  --edge: #05080f;
-  --accent: #ff9478;
-  --night: #1a2850;
-  color-scheme: dark;
-}
-.dark { --bg: var(--night); --card: #22325f; --text: #fff6e4; --muted: #c6cee0; --line: #4a5880; --accent: var(--sun); }
+.dark { --bg: var(--night); --card: #2a2d38; --text: #ffffff; --muted: #c9ccd8; --line: #454959; --accent: var(--sun); }
 .pale { --bg: var(--pale); }
-:root:not(:has(#theme-switch:not(:checked))) .pale { --accent: #b32c10; }
+.pale { --accent: #23368c; }
 .sand { --bg: var(--sand); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 4.5rem; background: var(--bg); }
@@ -62,15 +49,15 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 h4 { font-size: 1.0625rem; font-weight: 700; }
 p, dd, li { max-width: 64ch; }
 a { color: var(--accent); text-underline-offset: .25em; }
-:focus-visible, #theme-switch:focus-visible ~ .site-shell .theme-toggle { outline: 3px solid var(--accent); outline-offset: 3px; }
-.native-control, .skip:not(:focus) { position: absolute; width: 0; height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip:not(:focus) { position: absolute; width: 0; height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 30; padding: 1rem; background: var(--bg); }
 .wrap { width: min(100%, 88rem); margin-inline: auto; padding-inline: var(--gutter); }
 section { padding-block: var(--space); }
 .kind, .tag, .result-context, .board small, .board-line, .job time, .ticket dt, .ticket-end, .receipt { font: 600 .8125rem/1.35 var(--mono); }
 
 /* Cabeçalho */
-.nav { position: sticky; top: 0; z-index: 20; background: var(--night); color: #fff6e4; }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--night); color: #ffffff; }
 .nav a { color: inherit; text-decoration: none; }
 .nav-inner { display: flex; align-items: center; gap: .75rem; min-height: 4.25rem; }
 .brand { margin-right: auto; padding-block: .4rem; font: 800 1.625rem/1 var(--display); }
@@ -78,41 +65,37 @@ section { padding-block: var(--space); }
 .links { display: flex; gap: 1.5rem; margin-right: .75rem; }
 .links a { display: flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; font-weight: 600; }
 .links a:hover, .links a[aria-current] { color: var(--sun); }
-.theme-toggle { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
-.theme-toggle svg { width: 1.5rem; height: 1.5rem; }
-:root:has(#theme-switch:not(:checked)) .bulb-rays { visibility: hidden; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
 /* Botões */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .625rem; min-height: 3.25rem; padding: .625rem 1.375rem; border-radius: 5px; background: var(--sun); color: #111b33; font-weight: 700; text-decoration: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .625rem; min-height: 3.25rem; padding: .625rem 1.375rem; border-radius: 5px; background: var(--sun); color: #14151a; font-weight: 700; text-decoration: none; }
 .button.solid { background: var(--fill); color: #fff; box-shadow: 5px 5px 0 var(--edge); }
 .button.solid:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--edge); }
 .button:active { transform: translate(5px, 5px); box-shadow: none; }
-.nav .nav-cv { min-height: 2.75rem; padding-block: .25rem; border-radius: 0; color: #111b33; font-size: .9375rem; }
 
 /* Abertura */
 .hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
-.tag { display: inline-block; margin-bottom: 1.5rem; padding: .4rem .875rem; background: var(--night); color: #fff6e4; }
+.tag { display: inline-block; margin-bottom: 1.5rem; padding: .4rem .875rem; background: var(--night); color: #ffffff; }
 .lead { margin-top: 1.5rem; max-width: 46ch; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); color: var(--muted); }
 .board { position: relative; display: grid; padding: 1.25rem 1.25rem 1.5rem; border-radius: 1rem; box-shadow: 11px 11px 0 var(--fill); background: radial-gradient(#ffffff1f 1.5px, transparent 1.6px) 0 0 / 22px 22px var(--bg); }
 .board-line, .board small { display: flex; justify-content: space-between; gap: 1rem; }
 .board-line { margin-bottom: 1.5rem; color: var(--sun); }
-.note, .ticket { background: #fffdf8; color: #111b33; }
+.note, .ticket { background: #ffffff; color: #14151a; }
 .note { width: min(88%, 25rem); padding: 1.125rem 1.25rem 1.25rem; border-radius: 0 .875rem .875rem .875rem; transform: rotate(-2deg); }
-.note small, .ticket small { color: #47516a; }
+.note small, .ticket small { color: #4c4f5a; }
 .note p { margin-top: .625rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
 .ticket { position: relative; justify-self: end; width: min(90%, 25rem); margin-top: 2.25rem; padding: 1.375rem 1.5rem 1.25rem; transform: rotate(2deg); }
 .ticket::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 2.5rem; border-left: 2px dashed var(--sun); }
 .ticket-title { display: flex; justify-content: space-between; align-items: baseline; margin-top: .875rem; padding-bottom: .5rem; border-bottom: 2px solid; font: 800 clamp(2rem, 3.4vw, 3rem)/1 var(--display); text-transform: uppercase; }
 .ticket-what { margin-top: .875rem; font: 800 1.75rem/1.1 var(--display); text-transform: uppercase; }
-.ticket dl { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-block: .875rem; border-block: 1.5px dashed #a9aebb; }
-.ticket dt { color: #47516a; }
+.ticket dl { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-block: .875rem; border-block: 1.5px dashed #a5a8b4; }
+.ticket dt { color: #4c4f5a; }
 .ticket dd { font-weight: 700; }
-.ticket-end { margin-top: .875rem; color: #c93315; }
-.receipt { justify-self: end; display: flex; justify-content: space-between; gap: 1.5rem; width: min(80%, 21rem); margin-top: 1.5rem; padding: .875rem 1.125rem; border: 1.5px solid var(--sun); border-radius: 6px; background: #0b1224; color: #fff6e4; }
+.ticket-end { margin-top: .875rem; color: #23368c; }
+.receipt { justify-self: end; display: flex; justify-content: space-between; gap: 1.5rem; width: min(80%, 21rem); margin-top: 1.5rem; padding: .875rem 1.125rem; border: 1.5px solid var(--sun); border-radius: 6px; background: #14151a; color: #ffffff; }
 .band { background: var(--fill); color: #fff; }
 .band .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.125rem; font: 800 clamp(1.25rem, 2vw, 1.75rem)/1.2 var(--display); text-transform: uppercase; }
 .band span:first-child { color: var(--sun); }
@@ -122,7 +105,7 @@ summary::-webkit-details-marker { display: none; }
 .about { display: grid; gap: 1.25rem; }
 .about > p { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.stats div { padding: 1.25rem 1.375rem 1.375rem; background: var(--night); color: #fff6e4; }
+.stats div { padding: 1.25rem 1.375rem 1.375rem; background: var(--night); color: #ffffff; }
 .stats dt { font: 800 clamp(2.5rem, 4.4vw, 3.75rem)/1 var(--display); text-transform: uppercase; color: var(--sun); }
 .stats dd { margin-top: .5rem; line-height: 1.45; }
 .rows > * { padding-block: 1.5rem; border-top: 1.5px solid var(--line); }
@@ -139,7 +122,7 @@ summary::-webkit-details-marker { display: none; }
 .study--featured h3 { font-size: clamp(2.375rem, 4.6vw, 4rem); max-width: 18ch; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
 .steps h4 { margin-bottom: .375rem; padding-top: .75rem; border-top: 2px solid var(--text); font-size: 1.1875rem; }
-.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2.25rem 1.75rem; background: var(--night); color: #fff6e4; }
+.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2.25rem 1.75rem; background: var(--night); color: #ffffff; }
 .views > div { padding: clamp(1.25rem, 3vw, 2.25rem); }
 .views > div + div { border-left: 2px dashed var(--sun); }
 .views h4 { margin-bottom: .75rem; font: 800 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--display); text-transform: uppercase; color: var(--sun); }
@@ -196,11 +179,17 @@ summary::-webkit-details-marker { display: none; }
 .contact .actions { gap: 1rem; }
 .footer { padding-block: 1.5rem; font-size: .9375rem; color: var(--muted); }
 
-@media (max-width: 600px), (min-width: 901px) and (max-width: 1180px) {
-  .nav .nav-cv { width: 2.75rem; padding: 0; }
-  .nav-cv span { display: none; }
+.mobile-navigation { display: none; position: relative; }
+.mobile-navigation summary { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding-inline: 1rem; background: #ffdb57; color: #14151a; font-weight: 700; cursor: pointer; }
+.mobile-navigation summary::after { content: ""; width: 1.125rem; height: .75rem; background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat; }
+.mobile-links { position: absolute; right: 0; top: calc(100% + .75rem); width: min(17rem, calc(100vw - 2 * var(--gutter))); padding: .375rem 1.25rem; background: #fff; border: 2px solid #121d52; box-shadow: 6px 6px 0 #121d52; }
+.nav .mobile-links a { display: flex; align-items: center; min-height: 3rem; color: #14151a; font-weight: 600; }
+.nav .mobile-links a + a { border-top: 1.5px solid #c5c8d3; }
+.nav .mobile-links a[aria-current] { color: #23368c; font-weight: 700; }
+@media (max-width: 900px) {
+  .links { display: none; }
+  .mobile-navigation { display: block; }
 }
-@media (max-width: 900px) { .links { display: none; } }
 @media (max-width: 960px) {
   .hero .wrap, .split, .pair { grid-template-columns: minmax(0, 1fr); }
   .board { width: min(calc(100% - 11px), 36rem); }
@@ -249,20 +238,47 @@ summary::-webkit-details-marker { display: none; }
   61%, 96% { opacity: 0; transform: translateY(.25em); }
   100% { opacity: 1; transform: none; }
 }
-</style></head><body><input aria-label="Tema claro" autocomplete="off" checked class="native-control" id="theme-switch" role="switch" type="checkbox"><script>
-(() => {
-  const control = document.getElementById('theme-switch');
-  const key = 'estevan-portfolio-theme-v1';
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved === 'dark' || saved === 'light') control.checked = saved === 'light';
-  } catch {}
-  control.addEventListener('change', () => {
-    try { localStorage.setItem(key, control.checked ? 'light' : 'dark'); } catch {}
-  });
-})();
-</script><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a>
-<header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio">Estevan Dias<small>Governança de TI</small></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a><a href="#contato">Contato</a></nav><a aria-label="Baixar currículo (PDF)" class="button nav-cv" href="Estevan-CV.pdf" download="Estevan-CV.pdf"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"></path></svg><span>Currículo (PDF)</span></a><label class="theme-toggle" for="theme-switch" title="Alternar tema claro e escuro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path class="bulb-glass" d="M9 18h6m-5 4h4m-5-4v-2.2a6 6 0 1 1 6 0V18"></path><g class="bulb-rays"><path d="M12 1v1.5M3.5 4.5l1.2 1.2M20.5 4.5l-1.2 1.2M1 12h2m18 0h2"></path></g></svg></label></div></header>
+
+/* Papel, caneta e marca-texto, em versão suave */
+.nav { background: var(--bg); color: var(--text); border-bottom: 1.5px solid var(--line); }
+.links a:hover, .links a[aria-current] { color: var(--accent); }
+.tag { background: var(--pale); color: var(--accent); }
+.hero .board { --bg: #fff; background: linear-gradient(#23368c1a 1px, transparent 1px) 0 0 / 100% 26px #fff; color: #14151a; border: 1.5px solid #23368c; border-radius: 0; box-shadow: 9px 9px 0 #cdd5ee; }
+.board-line { color: #23368c; }
+.note, .ticket { border: 1.5px solid #23368c; }
+.note { background: #ffdb57; }
+.note small { color: #4c4f5a; }
+.ticket::before { border-color: #23368c; margin-bottom: 1.5px; }
+.receipt { background: #23368c; border-color: #23368c; border-radius: 0; }
+.band { background: var(--pale); color: var(--text); border-block: 1.5px solid var(--line); }
+.band span:first-child { color: inherit; }
+.stats div, .views { background: var(--pale); color: var(--text); }
+.stats dt, .views h4 { color: var(--accent); }
+.views > div + div { border-color: var(--accent); }
+.study { border-width: 1.5px; border-color: var(--accent); box-shadow: 7px 7px 0 var(--shade); }
+:root { --shade: #cdd5ee; }
+#projetos { --bg: var(--paper); }
+:root { --paper: #fff; }
+.contact { --bg: #23368c; --muted: #e3e7ff; --edge: #121d52; }
+.contact .button.solid { background: #fff; color: #14151a; }
+.contact .button { background: #ffdb57; }
+h2 em { color: inherit; background: linear-gradient(transparent 58%, #ffdb57 58% 94%, transparent 94%); }
+
+/* Cor cheia na abertura, na faixa, nos números e no contato */
+.nav, .hero { --bg: #23368c; --text: #fff; --muted: #dfe4fb; --accent: #ffdb57; background: var(--bg); color: var(--text); }
+.nav { border-bottom: 0; }
+.tag { background: #ffdb57; color: #14151a; }
+.hero .board { border: 2px solid #121d52; box-shadow: 10px 10px 0 #121d52; }
+.note, .ticket { border: 2px solid #121d52; }
+.band { background: #ffdb57; color: #14151a; border: 0; }
+.stats div, .views { background: #23368c; color: #fff; }
+.stats dt, .views h4 { color: #ffdb57; }
+.views > div + div { border-color: #ffdb57; }
+.study { border: 2px solid var(--edge); }
+:root { --edge: #23368c; --shade: #23368c; }
+h2 em { background: linear-gradient(transparent 12%, #ffdb57 12% 92%, transparent 92%); }
+</style></head><body><div class="site-shell"><a class="skip" href="#inicio">Pular para conteúdo</a>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="#inicio">Estevan Dias<small>Governança de TI</small></a><nav aria-label="Navegação" class="links" id="main-nav"><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a><a href="#contato">Contato</a></nav><details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Navegação móvel" class="mobile-links"><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a><a href="#contato">Contato</a></nav></details></div></header>
 <main id="inicio">
 <div class="hero"><div class="wrap">
 <div class="hero-copy"><p class="tag">Analista de Governança de TI</p>
@@ -279,7 +295,7 @@ summary::-webkit-details-marker { display: none; }
 
 <section id="sobre"><div class="wrap split"><h2>Sobre mim</h2><div class="about"><p>Comecei na recepção do ibis Budget São João, da Accor, e depois assumi a supervisão de processos. Era responsável pelos controles operacionais, revisava procedimentos operacionais padrão e treinava as equipes para aplicá-los na rotina.</p><p>Hoje atuo em Governança de TI na Nava, na equipe que atende a Associação Fundo de Incentivo à Pesquisa. Analiso o cumprimento dos acordos de nível de serviço e consolido indicadores de desempenho em relatórios executivos. Antes de propor mudanças, converso com as equipes que executam os processos para entender a origem dos desvios.</p>
 <dl class="stats"><div><dt>4 áreas</dt><dd>Controles operacionais de Recepção, Alimentos e Bebidas, Governança hoteleira e Administração.</dd></div><div><dt>3 funções</dt><dd>De jovem aprendiz a supervisor de processos no mesmo hotel.</dd></div></dl></div></div></section>
-<section class="dark" aria-labelledby="areas-title"><div class="wrap split"><h2 id="areas-title">Áreas de atuação</h2><div class="rows"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div><div class="area-card"><h3>IA generativa aplicada</h3><p>Testes de análise, gráficos e protótipos de dashboards interativos</p></div></div></div></section>
+<section class="pale" aria-labelledby="areas-title"><div class="wrap split"><h2 id="areas-title">Áreas de atuação</h2><div class="rows"><div class="area-card"><h3>Governança de TI</h3><p>Monitoramento de níveis de serviço e análise de desvios</p></div><div class="area-card"><h3>Gestão de processos</h3><p>Modelagem de fluxos, padronização de procedimentos e análise de gargalos</p></div><div class="area-card"><h3>Análise de desempenho</h3><p>Consolidação de indicadores, painéis gerenciais e relatórios executivos</p></div><div class="area-card"><h3>Controles internos e auditoria</h3><p>Conciliação de caixa e tratamento de não conformidades</p></div><div class="area-card"><h3>IA generativa aplicada</h3><p>Testes de análise, gráficos e protótipos de dashboards interativos</p></div></div></div></section>
 
 <section class="pale" id="projetos"><div class="wrap"><h2>Projetos e <em>estudos de caso</em></h2>
 <article class="study study--featured" id="estudo-sla"><header><p class="kind">Análise de SLA em Governança de TI</p><h3>O SLA melhorou. Por que a fila ainda preocupa?</h3></header>
@@ -367,6 +383,17 @@ function scheduleNavigation() {
   frame = requestAnimationFrame(updateNavigation);
 }
 
+const menu = document.querySelector('.mobile-navigation');
+for (const link of links) link.addEventListener('click', () => { menu.open = false; });
+document.addEventListener('click', event => {
+  if (menu.open && !menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
 addEventListener('scroll', scheduleNavigation, { passive: true });
 addEventListener('resize', scheduleNavigation);
 addEventListener('pageshow', scheduleNavigation);

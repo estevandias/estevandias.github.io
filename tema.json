@@ -4,28 +4,18 @@
   "type": "registry:theme",
   "cssVars": {
     "light": {
-      "background": "#fff9ed",
-      "foreground": "#111b33",
-      "card": "#fffdf8",
-      "card-foreground": "#111b33",
-      "primary": "#c93315",
+      "background": "#ffffff",
+      "foreground": "#14151a",
+      "card": "#ffffff",
+      "card-foreground": "#14151a",
+      "primary": "#23368c",
       "primary-foreground": "#ffffff",
-      "muted": "#f0e5d1",
-      "muted-foreground": "#47516a",
-      "border": "#c3c4c6",
-      "ring": "#c93315"
-    },
-    "dark": {
-      "background": "#0b1224",
-      "foreground": "#fbf3e2",
-      "card": "#1b2a51",
-      "card-foreground": "#fbf3e2",
-      "primary": "#ff9478",
-      "primary-foreground": "#111b33",
-      "muted": "#101a34",
-      "muted-foreground": "#bcc5da",
-      "border": "#43517a",
-      "ring": "#ff9478"
+      "secondary": "#ffdb57",
+      "secondary-foreground": "#14151a",
+      "muted": "#eceffa",
+      "muted-foreground": "#4c4f5a",
+      "border": "#c5c8d3",
+      "ring": "#23368c"
     }
   }
 }
