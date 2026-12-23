@@ -22,7 +22,7 @@ A paleta parte do material de conferência e auditoria: papel, caneta e marca-te
 | Papel | Cor |
 | --- | --- |
 | Fundo e cartões | #FFFFFF |
-| Áreas de atuação | #ECEFFA |
+| Projetos e estudos de caso | #ECEFFA |
 | Cabeçalho, abertura, números, bordas e contato | #23368C |
 | Faixa, grifos, botão do menu e currículo | #FFDB57 |
 | Sombra e contorno sobre azul | #121D52 |
