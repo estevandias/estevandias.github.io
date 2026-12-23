@@ -290,6 +290,10 @@ h2 em { padding-inline: .07em; margin-inline: -.07em; }
 .hero .receipt small { color: #ffdb57; }
 .receipt .ticket-title { gap: .75rem; border-color: #ffdb57; }
 .receipt .ticket-unit { border-color: #8f9cd6; color: #ffdb57; }
+/* Em telas estreitas, a frase mais larga do título (“nos processos.”) precisa caber */
+@media (max-width: 359px) {
+  .hero h1 { font-size: 15.6vw; }
+}
 @media (max-width: 600px) {
   .start { width: 86%; }
   .hero .receipt { width: 94%; padding-inline: 1.125rem; }
